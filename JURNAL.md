@@ -7,3 +7,4 @@
 - Rețeaua bloca OKX, Kraken și Telegram; utilizatorul a permis accesul.
 - API OKX EU funcționează: BTC/EUR și ETH/EUR active, date bune din august 2024.
 - Propus: OKX EU, în principal pentru comisioane. Detalii în PLAN.md.
+- Raport rapoarte/scenarii.html: scenarii ipotetice (nu rezultate) și repere reale. Din august 2024, 1.000 € au devenit 623 € (buy-and-hold) sau 655 € (DCA).
