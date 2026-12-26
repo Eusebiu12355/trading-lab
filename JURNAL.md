@@ -15,3 +15,11 @@
 - Panoul cere parolă și ascultă doar local. Captură: rapoarte/panou-etapa1.png.
 - StaiStrategy nu cumpără niciodată; este doar pentru verificare.
 - Încă neprogramate: pierderea maximă zilnică și opririle la 10% și 15% (etapa 3).
+
+## 2026-12-26 - Etapa 2
+- Descărcat de la OKX EU, 15m și 1h: BTC/EUR și ETH/EUR din august 2024, BTC/USDT și ETH/USDT din ianuarie 2021.
+- Verificare: 0 lumânări lipsă, duplicate sau invalide; 1h coincide cu 15m în toate orele.
+- Slăbiciune: 2,8% (BTC) și 3,5% (ETH) din lumânările EUR de 15m au volum zero, mai ales septembrie 2025 - aprilie 2026.
+- Scăderi acoperite: 2022 (BTC -65%, ETH -68%), 2025 și 2026.
+- Perioada de la 1 iulie 2026 este pusă deoparte pentru testul final.
+- Datele nu intră în git; se refac cu lab/descarca.sh și lab/verifica.sh.

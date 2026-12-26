@@ -54,7 +54,16 @@ Stop-loss-ul poate fi depășit la mișcări bruște: limitele reduc riscul, nu 
 6. Revizie săptămânală, o singură schimbare
 7. Bani reali doar cu: peste 100 de tranzacții, profit după costuri, scădere sub 15%, comparație bună cu reperele
 
-Datele ultimelor luni se pun deoparte din etapa 2 și nu se ating până în etapa 4.
+## Împărțirea datelor
+- Construire: august 2024 - decembrie 2025.
+- Validare: ianuarie - iunie 2026.
+- Test final: de la 1 iulie 2026. Se folosește o singură dată, la etapa 4. Lipsește din `user_data/data/lucru/`, folderul pentru etapa 3.
+- Rezistență: BTC/USDT și ETH/USDT din ianuarie 2021.
+- Limită: prețurile lunare din perioada finală au fost deja văzute la etapa 0, deci testul final nu este complet orb. Dovada cea mai curată rămâne dry-run-ul din etapa 5.
+
+## Lichiditate
+Pe perechile EUR, multe lumânări de 15m nu au nicio tranzacție între septembrie 2025 și aprilie 2026 (maximum 20% la ETH, ianuarie 2026).
+La etapa 3: fără intrări pe lumânări cu volum zero și test cu slippage dublu.
 
 ## Unde rulează
 - Sesiunea cloud: cod, backtesting, teste. Este temporară, deci codul se salvează în git.

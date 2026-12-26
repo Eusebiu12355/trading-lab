@@ -25,5 +25,9 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - Pe calculator: `docker compose up -d`, panou la http://127.0.0.1:8080, parola în `.env`.
 - În cloud: pornește `dockerd`, apoi `docker compose --project-directory . -f docker-compose.yml -f cloud/compose.yml up -d`.
 
+## Date
+- `lab/descarca.sh` (în cloud cu `CLOUD=1`), apoi `lab/verifica.sh`.
+- Etapa 3 folosește doar `user_data/data/lucru` (`--datadir`). Nu te uita la `complet` sau `myokx` după 2026-07-01 până la testul final.
+
 ## Stare
-Etapa 1 terminată: dry-run cu StaiStrategy (nu cumpără niciodată). Urmează etapa 2: date istorice. Vezi PLAN.md și JURNAL.md.
+Etapa 2 terminată. Urmează etapa 3: trend, revenire la medie, breakout, cu limitele de risc programate. Vezi PLAN.md și JURNAL.md.
