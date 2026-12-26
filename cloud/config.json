@@ -1,0 +1,8 @@
+{
+  "exchange": {
+    "enable_ws": false,
+    "ccxt_sync_config": {"requests_trust_env": true},
+    "ccxt_async_config": {"aiohttp_trust_env": true, "cafile": "/ca.crt"}
+  },
+  "api_server": {"listen_ip_address": "127.0.0.1"}
+}

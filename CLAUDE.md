@@ -11,15 +11,19 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - Fii obiectiv: o strategie care nu merge se respinge și se notează în JURNAL.md.
 
 ## Decizii
-- Motor: Freqtrade `stable` în Docker. Spot, fără levier, BTC și ETH, 15m și 1h.
-- Bursă propusă: OKX EU (id Freqtrade `myokx`). Rezervă: Kraken. De confirmat de utilizator.
-- Perechi propuse: BTC/EUR, ETH/EUR; date bune din august 2024. USDT (din 2021) doar ca test de rezistență.
-- Limite de risc: propuse în PLAN.md, de confirmat de utilizator.
+- Motor: Freqtrade 2026.11 în Docker (versiune fixată). Spot, fără levier, BTC și ETH, 15m și 1h.
+- Bursă: OKX EU (id Freqtrade `myokx`), acceptată. Rezervă: Kraken.
+- Perechi: BTC/EUR, ETH/EUR; date bune din august 2024. USDT (din 2021) doar ca test de rezistență.
+- Limite de risc: în PLAN.md, acceptate. Active în config: 1.000 EUR virtuali, 167 EUR pe poziție, 2 poziții. De programat la etapa 3: mărime după stop, pierdere zilnică 2%, praguri 10% și 15%.
 
 ## Lucru eficient
 - Citește doar fișierele necesare; rezumă log-urile prin scripturi.
 - Sonnet pentru lucrul obișnuit; Opus la arhitectură, validarea strategiei, înainte de bani reali.
 - O singură schimbare testată pe săptămână.
 
+## Pornire
+- Pe calculator: `docker compose up -d`, panou la http://127.0.0.1:8080, parola în `.env`.
+- În cloud: pornește `dockerd`, apoi `docker compose --project-directory . -f docker-compose.yml -f cloud/compose.yml up -d`.
+
 ## Stare
-Etapa 0 terminată; se așteaptă confirmarea bursei, a limitelor și acordul pentru instalare (etapa 1). Vezi PLAN.md (plan, risc) și JURNAL.md (istoric).
+Etapa 1 terminată: dry-run cu StaiStrategy (nu cumpără niciodată). Urmează etapa 2: date istorice. Vezi PLAN.md și JURNAL.md.

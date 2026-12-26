@@ -1,0 +1,22 @@
+# Doar pentru sesiunea cloud (trece prin proxy-ul ei). Pe calculatorul tău nu se folosește.
+services:
+  freqtrade:
+    restart: "no"
+    network_mode: host
+    ports: !reset []
+    environment:
+      HTTPS_PROXY: ${HTTPS_PROXY}
+      https_proxy: ${HTTPS_PROXY}
+      NO_PROXY: localhost,127.0.0.1
+      REQUESTS_CA_BUNDLE: /ca.crt
+      SSL_CERT_FILE: /ca.crt
+    volumes:
+      - /root/.ccr/ca-bundle.crt:/ca.crt:ro
+      - ./cloud/config.json:/freqtrade/cloud.json:ro
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/freqtrade.log
+      --db-url sqlite:////freqtrade/user_data/tradesv3.dryrun.sqlite
+      --config /freqtrade/user_data/config.json
+      --config /freqtrade/cloud.json
+      --strategy StaiStrategy
