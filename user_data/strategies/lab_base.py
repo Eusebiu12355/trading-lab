@@ -6,7 +6,7 @@ import talib.abstract as ta
 from pandas import DataFrame
 
 from freqtrade.persistence import Trade
-from freqtrade.strategy import IStrategy, stoploss_from_absolute
+from freqtrade.strategy import IStrategy, informative, stoploss_from_absolute
 
 import risk
 
@@ -21,6 +21,11 @@ class LabBase(IStrategy):
     process_only_new_candles = True
     startup_candle_count = 400
 
+    @informative("1d")
+    def populate_indicators_1d(self, df: DataFrame, metadata: dict) -> DataFrame:
+        df["sma200"] = ta.SMA(df, timeperiod=200)   # doar zile deja închise
+        return df
+
     def signals(self, df: DataFrame) -> tuple:
         """Returnează (condiție de intrare, condiție de ieșire)."""
         raise NotImplementedError
@@ -31,7 +36,10 @@ class LabBase(IStrategy):
 
     def populate_entry_trend(self, df: DataFrame, metadata: dict) -> DataFrame:
         entry, _ = self.signals(df)
-        df.loc[entry & (df["volume"] > 0), "enter_long"] = 1   # "stai" pe lumânări fără tranzacții
+        entry = entry & (df["volume"] > 0)      # "stai" pe lumânări fără tranzacții
+        if self.config.get("lab_trend_filter", False):
+            entry = entry & (df["close_1d"] > df["sma200_1d"])   # "stai" când trendul mare nu urcă
+        df.loc[entry, "enter_long"] = 1
         return df
 
     def populate_exit_trend(self, df: DataFrame, metadata: dict) -> DataFrame:

@@ -12,7 +12,7 @@ import pandas as pd
 START_FINAL = pd.Timestamp("2026-07-01", tz="UTC")
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "/freqtrade/user_data/data")
 SRC = DATA / "myokx"
-STEP = {"15m": pd.Timedelta("15min"), "1h": pd.Timedelta("1h")}
+STEP = {"15m": pd.Timedelta("15min"), "1h": pd.Timedelta("1h"), "1d": pd.Timedelta("1d")}
 
 
 def check(df: pd.DataFrame, step: pd.Timedelta) -> dict:

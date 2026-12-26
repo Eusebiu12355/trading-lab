@@ -38,3 +38,17 @@
 - Greșeli găsite și corectate: exact 10% nu declanșa pauza (rotunjire); scriptul de rulare ascundea erori; verificarea limitei zilnice număra greșit.
 - Perioada de validare (2026 H1) și testul final au rămas neatinse.
 - Rezultate: rapoarte/etapa3.txt. Se refac cu lab/backtest.sh și lab/raport.sh.
+
+## 2026-12-26 - Etapa 3b: filtru "stai" după trendul mare
+Stabilit ÎNAINTE de rulare:
+- Singura schimbare: intrare numai dacă ultima închidere zilnică e peste media de 200 de zile a perechii.
+- Aceleași strategii, parametri, perioadă de construire, costuri. O singură încercare.
+- O combinație trece dacă, la cost de bază: profit peste 0 pe EUR și pe USDT, scădere maximă sub 15%, cel puțin 100 de tranzacții pe EUR+USDT.
+
+Rezultat: filtrul NU trece. 0 din 12 combinații îndeplinesc criteriile.
+- EUR cu costuri: pierderile scad (de la -17..-70% la -8..-45%), dar toate rămân negative; tranzacțiile se înjumătățesc aproximativ.
+- EUR fără costuri: -3% până la +6% (înainte -0,7% până la +15%). Filtrul nu adaugă avantaj, doar tranzacționează mai rar.
+- Cea mai bună: Breakout 1h (EUR -7,7%, USDT +0,9%, scădere 14-18%).
+- Verificat: 0 intrări contra trendului, limite respectate; controlul fără filtru dă aceleași cifre (172 tranzacții, -19%).
+- Greșeală corectată: verificarea mea lua ziua greșită la intrările de la 00:00.
+- Detalii: rapoarte/etapa3b-filtru.txt. Se reface cu TREND=1 lab/backtest.sh și lab/raport.sh backtest_results_trend.

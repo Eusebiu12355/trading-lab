@@ -1,0 +1,60 @@
+       strategie  tf  set  cost   nr profit scadere castig%   pf stop%
+BreakoutDonchian 15m  eur  baza  453  -41.9    42.7    19.4 0.48  34.7
+BreakoutDonchian 15m  eur dublu  453  -48.1    48.4    18.1 0.42  34.7
+BreakoutDonchian 15m  eur  fara  453    1.7     9.2    30.2 1.03  34.7
+BreakoutDonchian 15m usdt  baza 1180  -63.7    65.6    24.7 0.68  46.2
+BreakoutDonchian 15m usdt dublu 1180  -72.8    74.2    23.6 0.62  46.2
+BreakoutDonchian 15m usdt  fara 1180   54.3    10.8    30.8 1.22  46.2
+BreakoutDonchian  1h  eur  baza  117   -7.7    13.6    25.6 0.78  58.1
+BreakoutDonchian  1h  eur dublu  117  -10.3    15.4    25.6 0.72  58.1
+BreakoutDonchian  1h  eur  fara  117    6.2     7.8    29.1 1.23  58.1
+BreakoutDonchian  1h usdt  baza  301    0.9    18.0    23.9 1.01  58.8
+BreakoutDonchian  1h usdt dublu  301   -5.8    21.6    23.3 0.95  58.8
+BreakoutDonchian  1h usdt  fara  301   42.3     6.3    27.2 1.46  58.8
+     RevenireRSI 15m  eur  baza  514  -44.6    45.3    35.0 0.38  38.7
+     RevenireRSI 15m  eur dublu  509  -50.5    50.8    32.0 0.31  38.5
+     RevenireRSI 15m  eur  fara  520    6.2     5.0    55.2 1.10  38.5
+     RevenireRSI 15m usdt  baza 1415  -83.2    83.4    39.2 0.46  44.5
+     RevenireRSI 15m usdt dublu 1218  -83.2    83.5    36.8 0.41  43.9
+     RevenireRSI 15m usdt  fara 1608   -2.3    12.1    52.2 0.99  44.6
+     RevenireRSI  1h  eur  baza  149  -16.8    17.1    41.6 0.52  51.7
+     RevenireRSI  1h  eur dublu  148  -19.2    19.2    39.9 0.47  51.4
+     RevenireRSI  1h  eur  fara  154   -1.6     4.5    46.8 0.95  51.9
+     RevenireRSI  1h usdt  baza  446  -45.2    46.4    41.0 0.55  54.3
+     RevenireRSI  1h usdt dublu  445  -50.3    51.3    40.7 0.50  54.4
+     RevenireRSI  1h usdt  fara  460  -14.9    17.4    43.7 0.85  55.0
+        TrendEMA 15m  eur  baza  348  -35.5    37.2    15.5 0.50  37.6
+        TrendEMA 15m  eur dublu  348  -40.8    42.1    14.9 0.45  37.6
+        TrendEMA 15m  eur  fara  348   -0.8    11.0    22.7 0.98  37.6
+        TrendEMA 15m usdt  baza 1057  -61.7    64.8    17.9 0.70  43.3
+        TrendEMA 15m usdt dublu 1057  -70.5    72.5    16.9 0.65  43.3
+        TrendEMA 15m usdt  fara 1057   39.8    12.6    23.1 1.18  43.3
+        TrendEMA  1h  eur  baza   92  -12.9    20.4    18.5 0.61  64.1
+        TrendEMA  1h  eur dublu   92  -14.8    22.0    18.5 0.57  64.1
+        TrendEMA  1h  eur  fara   92   -3.0    12.7    19.6 0.88  64.1
+        TrendEMA  1h usdt  baza  239  -20.8    29.3    18.4 0.75  66.1
+        TrendEMA  1h usdt dublu  239  -25.0    32.0    18.4 0.71  66.1
+        TrendEMA  1h usdt  fara  239    4.1    13.9    20.1 1.06  66.1
+
+Verificarea limitelor (cost de bază):
+                   rulare  max_deschise poz_max  intrari_peste_limita_zi    pauza10   oprire15 cea_mai_rea  contra_trend
+ BreakoutDonchian 15m eur             2    24.7                        0 2024-12-17 2025-01-10        -2.7             0
+BreakoutDonchian 15m usdt             2    24.7                        0 2021-01-30 2021-06-05        -3.5             0
+  BreakoutDonchian 1h eur             2    24.7                        0 2025-03-06          -        -3.5             0
+ BreakoutDonchian 1h usdt             2    24.7                        0 2021-12-22 2023-08-13        -3.5             0
+      RevenireRSI 15m eur             2    24.7                        0 2025-01-07 2025-01-27        -3.5             0
+     RevenireRSI 15m usdt             2    24.7                        0 2021-02-15 2021-03-22        -3.5             0
+       RevenireRSI 1h eur             2    24.7                        0 2025-03-09 2025-09-25        -3.5             0
+      RevenireRSI 1h usdt             2    24.7                        0 2021-04-18 2021-05-19        -3.5             0
+         TrendEMA 15m eur             2    24.7                        0 2024-12-22 2025-01-13        -2.8             0
+        TrendEMA 15m usdt             2    24.7                        0 2021-04-25 2021-08-26        -3.5             0
+          TrendEMA 1h eur             2    24.7                        0 2025-05-29 2025-08-27        -3.5             0
+         TrendEMA 1h usdt             2    24.7                        0 2021-09-18 2021-12-28        -3.5             0
+
+Repere (cost 0,25% la cumpărare):
+  eur Cumpără și ține (100%)   profit   +34.3%  scădere max  48.8%   (din 2024-08-05)
+  eur Cumpără și ține (50%)    profit   +17.2%  scădere max  32.2%   (din 2024-08-05)
+  eur DCA lunar                profit    -1.6%  scădere max  36.5%   (din 2024-08-05)
+  usdt Cumpără și ține (100%)   profit  +165.0%  scădere max  79.0%   (din 2021-01-05)
+  usdt Cumpără și ține (50%)    profit   +82.5%  scădere max  61.5%   (din 2021-01-05)
+  usdt DCA lunar                profit   +78.0%  scădere max  41.9%   (din 2021-01-05)

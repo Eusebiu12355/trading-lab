@@ -10,6 +10,7 @@ from pathlib import Path
 import pandas as pd
 
 UD = Path("/freqtrade/user_data")
+RES = UD / (sys.argv[1] if len(sys.argv) > 1 else "backtest_results")
 sys.path.insert(0, str(UD / "strategies"))
 import risk  # noqa: E402
 
@@ -62,6 +63,19 @@ def check_limits(trades: list) -> dict:
             "cea_mai_rea": min((t["profit_ratio"] for t in trades), default=0)}
 
 
+def against_trend(trades: list, key: str) -> int:
+    """Intrări făcute deși ultima zi închisă era sub media de 200 de zile (refăcut independent)."""
+    bad, cache = 0, {}
+    for t in trades:
+        if t["pair"] not in cache:
+            d = pd.read_feather(UD / "data" / "lucru" / f"{t['pair'].replace('/', '_')}-1d.feather").set_index("date")["close"]
+            cache[t["pair"]] = d > d.rolling(200).mean()
+        # la momentul intrării, ultima zi închisă este cea dinaintea zilei intrării (și la 00:00)
+        last_day = pd.Timestamp(t["open_date"]).floor("D") - pd.Timedelta("1D")
+        bad += not cache[t["pair"]][:last_day].iloc[-1]
+    return int(bad)
+
+
 def benchmarks(key: str, start: str) -> dict:
     stake, _, end = SETS[key]
     a, b = pd.Timestamp(start, tz="UTC"), pd.Timestamp(end, tz="UTC")
@@ -85,7 +99,9 @@ def benchmarks(key: str, start: str) -> dict:
 
 def main() -> None:
     rows, checks, starts = [], [], {}
-    for d in sorted((UD / "backtest_results").iterdir()):
+    for d in sorted(RES.iterdir()):
+        if not d.is_dir():
+            continue
         if not glob.glob(str(d / "*.zip")):
             print("LIPSA", d.name)
             continue
@@ -101,6 +117,8 @@ def main() -> None:
                      "stop%": sum(t["exit_reason"] == "stop_loss" for t in tr) / len(tr) if tr else 0})
         if cost == "baza":
             checks.append({"rulare": f"{strat} {tf} {key}", **check_limits(tr)})
+            if RES.name.endswith("trend"):
+                checks[-1]["contra_trend"] = against_trend(tr, key)
     pct = lambda x: f"{100 * x:+.1f}" if x < 0 else f"{100 * x:.1f}"
     t = pd.DataFrame(rows)
     for c in ("profit", "scadere", "castig%", "stop%"):
@@ -118,7 +136,7 @@ def main() -> None:
         bench[key] = benchmarks(key, start)
         for n, (p, dd) in bench[key].items():
             print(f"  {key} {n:24s} profit {100 * p:+7.1f}%  scădere max {100 * dd:5.1f}%   (din {start[:10]})")
-    (UD / "backtest_results" / "sumar.json").write_text(json.dumps({"rulari": rows, "repere": bench}))
+    (RES / "sumar.json").write_text(json.dumps({"rulari": rows, "repere": bench}))
 
 
 if __name__ == "__main__":

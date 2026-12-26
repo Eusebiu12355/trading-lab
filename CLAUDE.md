@@ -37,4 +37,4 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - Teste: `python3 -m unittest tests/test_risk.py`. Backtest: `lab/backtest.sh` (în cloud `CLOUD=1`, circa 6 min), apoi `lab/raport.sh`.
 
 ## Stare
-Etapa 3 terminată: toate cele 3 strategii pierd după costuri, deci niciuna nu merge la validare. Se așteaptă decizia utilizatorului (propunere: filtru "stai" după trendul mare, testat doar pe perioada de construire). Vezi JURNAL.md.
+Etapa 3 și 3b (filtru de trend, `TREND=1`) terminate: nicio combinație pe 15m/1h nu trece. Validarea 2026 H1 și testul final sunt neatinse. Se așteaptă decizia utilizatorului (propunere: aceleași strategii pe 4h, o singură încercare, criterii scrise înainte). Vezi JURNAL.md.
