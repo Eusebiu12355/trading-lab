@@ -27,3 +27,14 @@
 ## 2026-12-26 - Unelte externe
 - Adăugat: 4 skill-uri text din emrebekar/freqtrade-skills (fd06fa3).
 - Respins: serverele MCP pentru Freqtrade (pot porni, opri și forța tranzacții), plugin-urile din catalog (conturi externe sau altă piață), hook-ul pachetului (ar bloca pornirea dry-run-ului nostru), căutarea automată de strategii "după țintă" (risc de supra-potrivire).
+
+## 2026-12-26 - Etapa 3: nicio strategie nu trece
+- Testate: TrendEMA, RevenireRSI, BreakoutDonchian; 15m și 1h; parametri clasici, neoptimizați. Numai perioada de construire (EUR aug 2024 - dec 2025; USDT 2021 - iul 2024).
+- Cu cost de 0,25% pe parte: toate cele 12 combinații pierd (EUR -17% până la -70%; USDT -6% până la -83%).
+- Fără costuri, pe EUR: între -0,7% și +15%. Avantajul brut este prea mic ca să acopere costurile.
+- Repere EUR: cumpără și ține +34% (scădere 49%), 50% investit +17% (32%), DCA -2% (37%).
+- Limite verificate din tranzacții: max 2 poziții, sub 25% pe poziție, cea mai rea pierdere -3,5%; pauza la 10% oprește intrările (testată). Limita zilnică folosește doar pierderile închise.
+- 39-67% din ieșiri sunt prin stop-loss: stop-ul de minimum 1% poate fi prea strâns (ipoteză, netestată).
+- Greșeli găsite și corectate: exact 10% nu declanșa pauza (rotunjire); scriptul de rulare ascundea erori; verificarea limitei zilnice număra greșit.
+- Perioada de validare (2026 H1) și testul final au rămas neatinse.
+- Rezultate: rapoarte/etapa3.txt. Se refac cu lab/backtest.sh și lab/raport.sh.

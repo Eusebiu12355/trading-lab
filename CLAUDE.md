@@ -32,5 +32,9 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - `lab/descarca.sh` (în cloud cu `CLOUD=1`), apoi `lab/verifica.sh`.
 - Etapa 3 folosește doar `user_data/data/lucru` (`--datadir`). Nu te uita la `complet` sau `myokx` după 2026-07-01 până la testul final.
 
+## Cod
+- `user_data/strategies/`: `risk.py` (limite), `lab_base.py` (bază comună), 3 strategii.
+- Teste: `python3 -m unittest tests/test_risk.py`. Backtest: `lab/backtest.sh` (în cloud `CLOUD=1`, circa 6 min), apoi `lab/raport.sh`.
+
 ## Stare
-Etapa 2 terminată. Urmează etapa 3: trend, revenire la medie, breakout, cu limitele de risc programate. Vezi PLAN.md și JURNAL.md.
+Etapa 3 terminată: toate cele 3 strategii pierd după costuri, deci niciuna nu merge la validare. Se așteaptă decizia utilizatorului (propunere: filtru "stai" după trendul mare, testat doar pe perioada de construire). Vezi JURNAL.md.

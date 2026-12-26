@@ -41,7 +41,7 @@ Stop-loss-ul poate fi depășit la mișcări bruște: limitele reduc riscul, nu 
 
 ## Structură
 - `user_data/strategies/` strategiile; `user_data/config.json` fără secrete
-- `lab/` filtru "stai", risc, rapoarte
+- `lab/` scripturi de date, backtest și rapoarte; riscul și baza strategiilor sunt în `user_data/strategies/`
 - `tests/` teste pentru codul nostru
 
 ## Etape
