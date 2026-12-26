@@ -21,6 +21,9 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - Sonnet pentru lucrul obișnuit; Opus la arhitectură, validarea strategiei, înainte de bani reali.
 - O singură schimbare testată pe săptămână.
 
+## Referințe
+- `.claude/skills/freqtrade-*` (sursă externă, vezi SURSA.md): citește la etapele 3 și 4. CLAUDE.md are prioritate.
+
 ## Pornire
 - Pe calculator: `docker compose up -d`, panou la http://127.0.0.1:8080, parola în `.env`.
 - În cloud: pornește `dockerd`, apoi `docker compose --project-directory . -f docker-compose.yml -f cloud/compose.yml up -d`.

@@ -23,3 +23,7 @@
 - Scăderi acoperite: 2022 (BTC -65%, ETH -68%), 2025 și 2026.
 - Perioada de la 1 iulie 2026 este pusă deoparte pentru testul final.
 - Datele nu intră în git; se refac cu lab/descarca.sh și lab/verifica.sh.
+
+## 2026-12-26 - Unelte externe
+- Adăugat: 4 skill-uri text din emrebekar/freqtrade-skills (fd06fa3).
+- Respins: serverele MCP pentru Freqtrade (pot porni, opri și forța tranzacții), plugin-urile din catalog (conturi externe sau altă piață), hook-ul pachetului (ar bloca pornirea dry-run-ului nostru), căutarea automată de strategii "după țintă" (risc de supra-potrivire).
