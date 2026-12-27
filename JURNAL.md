@@ -52,3 +52,7 @@ Rezultat: filtrul NU trece. 0 din 12 combinații îndeplinesc criteriile.
 - Verificat: 0 intrări contra trendului, limite respectate; controlul fără filtru dă aceleași cifre (172 tranzacții, -19%).
 - Greșeală corectată: verificarea mea lua ziua greșită la intrările de la 00:00.
 - Detalii: rapoarte/etapa3b-filtru.txt. Se reface cu TREND=1 lab/backtest.sh și lab/raport.sh backtest_results_trend.
+
+## 2026-12-27 - GitHub
+- Proiectul este în repository-ul privat Eusebiu12355/trading-lab. Utilizatorul vrea puține conversații (una pe etapă mare) și consum mic.
+- Testul pe 4h este propus, încă neaprobat.

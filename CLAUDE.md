@@ -25,6 +25,9 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - `.claude/skills/freqtrade-*` (sursă externă, vezi SURSA.md): citește la etapele 3 și 4. CLAUDE.md are prioritate.
 
 ## Pornire
+- Repository privat: `Eusebiu12355/trading-lab`, ramura `main`. Împinge după fiecare etapă.
+- Sesiune nouă: datele nu sunt în git (`CLOUD=1 lab/descarca.sh 20240801- BTC/EUR ETH/EUR`, `CLOUD=1 lab/descarca.sh 20210101- BTC/USDT ETH/USDT`, `TF=1d` cu 20231101- EUR și 20200101- USDT, apoi `lab/verifica.sh`); `.env` se face din `.env.example`.
+- Rețeaua mediului trebuie să permită `eea.okx.com` și `www.okx.com`.
 - Pe calculator: `docker compose up -d`, panou la http://127.0.0.1:8080, parola în `.env`.
 - În cloud: pornește `dockerd`, apoi `docker compose --project-directory . -f docker-compose.yml -f cloud/compose.yml up -d`.
 
