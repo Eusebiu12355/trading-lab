@@ -36,4 +36,4 @@ Profit după costuri (0,25% pe parte). Criteriile de la 3b încolo au fost scris
 2. O idee nouă trebuie să aibă un motiv clar, iar criteriile se scriu înainte.
 3. Dovada cea mai curată este un dry-run pe date viitoare.
 
-Detalii: JURNAL.md și rapoarte/. Totul este pe ramura `claude/focused-knuth-okrnpi`, nu încă pe `main`.
+Detalii: JURNAL.md și rapoarte/. Totul este pe `main`.
