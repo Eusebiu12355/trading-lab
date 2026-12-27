@@ -40,4 +40,4 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - Teste: `python3 -m unittest tests/test_risk.py`. Backtest: `lab/backtest.sh` (în cloud `CLOUD=1`, circa 6 min), apoi `lab/raport.sh`.
 
 ## Stare
-Etapa 3d (trend săptămânal, USDT 2018-2020) NU trece: profit mare, dar scădere 30% (cerut sub 14%). Anterior: 15m/1h respinse, 4h respinse la validarea 2026 H1. Nicio strategie activă. Testul final (EUR de la 2026-07-01) este neatins. Se așteaptă decizia utilizatorului.
+Nicio strategie nu a trecut toate verificările; nicio strategie activă. Rezumat: REZUMAT.md. Testul final (EUR de la 2026-07-01) este neatins. Recomandat: oprirea căutării (utilizatorul a cerut rezumatul).
