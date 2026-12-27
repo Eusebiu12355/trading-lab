@@ -121,3 +121,10 @@ Rezultat: NU TRECE (scăderea). Respinsă după criteriile scrise.
 - Scăderea de 30,3% (iun 2019 - apr 2020) depășește și pragul de oprire de 15% al proiectului.
 - lookahead-analysis (6 semnale): fără probleme.
 - Nu se reglează după rezultat. Detalii: rapoarte/etapa3d-saptamanal.txt; se reface cu lab/test_saptamanal.sh (date: TF=1d, 20170101- USDT, --prepend).
+
+## 2026-12-27 - Demonstrație: levier (aproximativ, fără criterii, nu e validare)
+Cerută de utilizator. Numai calcul pe tranzacții deja simulate; regula "fără levier" rămâne pentru robot.
+- Levierul mărește câștigul în perioadele bune și pierderea în cele rele; nu transformă un robot slab în unul bun.
+- Tot contul, 10x: Spargere 4h 1.000 -> 357 (2021-24, scădere 99%) și -> 96 (2026 H1). Revenire 4h -> 0.
+- Unele combinații arată sume uriașe (săptămânal 3x -> 30.574), pe o singură perioadă favorabilă.
+- Scăderile sunt subestimate (doar după tranzacții închise). Detalii: rapoarte/levier.txt, lab/levier.py.

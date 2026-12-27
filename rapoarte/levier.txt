@@ -1,0 +1,27 @@
+1.000 la început. Suma la final (cea mai mare scădere; lichidări)
+
+A. Poziții cât punea robotul
+                                             levier 1x                 levier 3x                levier 10x
+Trend 4h, EUR 2024-25                   1.155 (-4%; 0)           1.386 (-13%; 0)           1.986 (-39%; 0)
+Trend 4h, USDT 2021-24                 1.760 (-10%; 0)           3.899 (-30%; 0)          21.540 (-72%; 0)
+Trend 4h, EUR 2026 H1                     988 (-4%; 0)             942 (-12%; 0)             796 (-36%; 0)
+Spargere 4h, EUR 2024-25                1.141 (-6%; 0)           1.366 (-17%; 0)           2.026 (-46%; 0)
+Spargere 4h, USDT 2021-24              1.406 (-11%; 0)           2.187 (-32%; 0)           4.699 (-74%; 0)
+Spargere 4h, EUR 2026 H1                  933 (-7%; 0)             799 (-21%; 0)             459 (-56%; 0)
+Revenire 4h, EUR 2024-25                 940 (-11%; 0)             810 (-30%; 0)             432 (-72%; 0)
+Revenire 4h, USDT 2021-24                715 (-31%; 0)             338 (-70%; 0)              14 (-99%; 1)
+Săptămânal, USDT 2018-20                2.431 (-6%; 0)           6.668 (-25%; 1)          10.537 (-48%; 3)
+
+B. 'Tot contul': 50% pe BTC + 50% pe ETH
+                                             levier 1x                 levier 3x                levier 10x
+Trend 4h, EUR 2024-25                  1.391 (-11%; 0)           1.840 (-30%; 0)           1.558 (-79%; 0)
+Trend 4h, USDT 2021-24                 3.858 (-28%; 0)          14.014 (-66%; 0)          11.910 (-99%; 0)
+Trend 4h, EUR 2026 H1                    960 (-10%; 0)             832 (-29%; 0)             469 (-70%; 0)
+Spargere 4h, EUR 2024-25               1.429 (-15%; 0)           2.017 (-40%; 0)           1.676 (-83%; 0)
+Spargere 4h, USDT 2021-24              2.090 (-30%; 0)           3.357 (-69%; 0)             357 (-99%; 0)
+Spargere 4h, EUR 2026 H1                 820 (-19%; 0)             526 (-49%; 0)              96 (-91%; 0)
+Revenire 4h, EUR 2024-25                 822 (-29%; 0)             483 (-67%; 0)              29 (-99%; 0)
+Revenire 4h, USDT 2021-24                374 (-66%; 0)              33 (-98%; 0)              0 (-100%; 1)
+Săptămânal, USDT 2018-20               7.980 (-14%; 0)          30.574 (-57%; 1)          17.080 (-87%; 3)
+
+Atenție: scăderea e măsurată doar după tranzacții închise; pe parcurs e mai mare (săptămânal 1x: real circa 30%, nu 6%).
