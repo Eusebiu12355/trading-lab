@@ -89,3 +89,14 @@ Aprobată de utilizator. Stabilit ÎNAINTE de rulare:
 - Cost dublu, fără cost și reperele: doar informativ.
 - Separat: lookahead-analysis și recursive-analysis pe perioada de construire. Orice problemă de "privit în viitor" anulează rezultatul.
 - Testul final (de la 1 iulie 2026) rămâne neatins.
+
+Rezultat: ambele RESPINSE.
+| 4h, 2026 H1, cost de bază | profit | scădere max | tranzacții | câștigătoare |
+|---|---|---|---|---|
+| TrendEMA | -1,2% | 3,9% | 11 | 18% |
+| BreakoutDonchian | -6,8% | 7,4% | 19 | 11% |
+- Pierd și fără costuri (-0,1% și -5,0%): semnalele nu au avut avantaj în această perioadă.
+- Au pierdut mult mai puțin decât cumpără și ține (-38,5%), dar a nu face nimic ar fi dat 0%.
+- lookahead-analysis (20 de semnale fiecare): fără probleme. recursive-analysis: ATR și SMA200 stabile; mediile EMA calculate în semnale nu sunt verificate de această unealtă.
+- Semnele de fragilitate de la 3c s-au confirmat. 2026 H1 este acum folosită: nu mai poate servi ca validare curată. Testul final rămâne neatins.
+- Detalii: rapoarte/etapa4a-validare.txt. Se reface cu OUT=backtest_results_val SETS=val TFS=4h lab/backtest.sh.

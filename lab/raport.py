@@ -15,7 +15,8 @@ sys.path.insert(0, str(UD / "strategies"))
 import risk  # noqa: E402
 
 FEE, START = 0.0025, 1000.0
-SETS = {"eur": ("EUR", "2024-08-01", "2026-01-01"), "usdt": ("USDT", "2021-01-01", "2024-08-01")}
+SETS = {"eur": ("EUR", "2024-08-01", "2026-01-01"), "usdt": ("USDT", "2021-01-01", "2024-08-01"),
+        "val": ("EUR", "2026-01-01", "2026-07-01")}
 
 
 def load(d: Path):

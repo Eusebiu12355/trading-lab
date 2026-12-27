@@ -1,0 +1,17 @@
+       strategie tf set  cost  nr profit scadere castig%   pf stop%
+BreakoutDonchian 4h val  baza  19   -6.8     7.4    10.5 0.27  78.9
+BreakoutDonchian 4h val dublu  19   -7.1     7.6    10.5 0.25  78.9
+BreakoutDonchian 4h val  fara  19   -5.0     6.0    10.5 0.35  78.9
+        TrendEMA 4h val  baza  11   -1.2     3.9    18.2 0.70  54.5
+        TrendEMA 4h val dublu  11   -1.4     4.1    18.2 0.66  54.5
+        TrendEMA 4h val  fara  11   -0.1     2.9    27.3 0.96  54.5
+
+Verificarea limitelor (cost de bază):
+                 rulare  max_deschise poz_max  intrari_peste_limita_zi pauza10 oprire15 cea_mai_rea
+BreakoutDonchian 4h val             2    24.7                        0       -        -        -3.5
+        TrendEMA 4h val             2    24.7                        0       -        -        -3.5
+
+Repere (cost 0,25% la cumpărare):
+  val Cumpără și ține (100%)   profit   -38.5%  scădere max  46.2%   (din 2026-01-01)
+  val Cumpără și ține (50%)    profit   -19.3%  scădere max  24.6%   (din 2026-01-01)
+  val DCA lunar                profit   -24.1%  scădere max  28.9%   (din 2026-01-01)

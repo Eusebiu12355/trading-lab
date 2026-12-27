@@ -7,6 +7,7 @@ run() {  # strategie tf set comision eticheta
   case $3 in
     eur)  stake=EUR;  range=20240801-20260101; pairs="BTC/EUR ETH/EUR" ;;
     usdt) stake=USDT; range=20210101-20240801; pairs="BTC/USDT ETH/USDT" ;;
+    val)  stake=EUR;  range=20260101-20260701; pairs="BTC/EUR ETH/EUR" ;;  # validare, etapa 4
   esac
   name="$1-$2-$3-$5"; out="user_data/$RES/$name"; rm -rf "$out"; mkdir -p "$out"; chmod 777 "$out"
   printf '{"lab_trend_filter":%s,"stake_currency":"%s","lab_halts":false,"exchange":{"pair_whitelist":["%s","%s"]}}' \
@@ -19,7 +20,7 @@ run() {  # strategie tf set comision eticheta
   ls "$out"/*.zip >/dev/null 2>&1 || echo "EROARE $name"
 }
 # TREND=1 pornește filtrul "stai" după media de 200 de zile
-FILTER=false; RES=backtest_results
+FILTER=false; RES=${OUT:-backtest_results}
 [ -n "${TREND:-}" ] && { FILTER=true; RES=backtest_results_trend; }
 CLOUD_ARGS=""; CLOUD_CFG=""
 if [ -n "${CLOUD:-}" ]; then
