@@ -56,3 +56,12 @@ Rezultat: filtrul NU trece. 0 din 12 combinații îndeplinesc criteriile.
 ## 2026-12-27 - GitHub
 - Proiectul este în repository-ul privat Eusebiu12355/trading-lab. Utilizatorul vrea puține conversații (una pe etapă mare) și consum mic.
 - Testul pe 4h este propus, încă neaprobat.
+
+## 2026-12-27 - Etapa 3c: aceleași strategii pe 4h
+Aprobat de utilizator. Stabilit ÎNAINTE de descărcarea datelor de 4h și de rulare:
+- Singura schimbare față de etapa 3: lumânări de 4h (execuție verificată pe 15m). Fără filtrul de trend.
+- Aceleași strategii, parametri (în număr de lumânări), limite de risc, perioadă de construire și costuri. O singură încercare: fără ajustări după rezultat.
+- O combinație trece dacă, la cost de bază (0,25% pe parte): profit peste 0 pe EUR și pe USDT, scădere maximă sub 15% pe fiecare, cel puțin 100 de tranzacții pe EUR+USDT.
+- Cost dublu, fără cost și reperele: doar informativ.
+- Dacă nu trece niciuna: 4h se respinge. Dacă trece vreuna: e doar candidată; validarea 2026 H1 se face separat, cu acordul utilizatorului.
+- Limite știute dinainte: a treia rundă pe aceeași perioadă (risc de noroc); stop-ul rămâne 1-3%, probabil strâns pentru 4h; încălzirea de 400 de lumânări scurtează perioada cu circa 2 luni.
