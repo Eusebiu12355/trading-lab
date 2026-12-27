@@ -1,0 +1,45 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lab"))
+import semnale as s  # noqa: E402
+
+
+def series(last_close, n=600):
+    """Preț plat la 100 (maxim 101, minim 99), cu ultima lumânare aleasă."""
+    c = [(s.START + i * s.H4, 100.0, 101.0, 99.0, 100.0, 1.0) for i in range(n)]
+    c[-1] = (c[-1][0], 100.0, max(101.0, last_close), 99.0, last_close, 1.0)
+    return c
+
+
+class TestSemnale(unittest.TestCase):
+    def test_buy_message_has_size_and_stop(self):
+        text = s.report({"BTC-EUR": series(110.0)}, False)
+        self.assertIn("CUMPĂRĂ BTC (Spargere)", text)
+        self.assertIn("stop", text)
+
+    def test_missed_signal_is_recovered_once(self):
+        c = series(110.0)
+        closed = c[-1][0] + s.H4
+        c.append((closed, 110.0, 111.0, 109.0, 110.0, 1.0))
+        data, now = {"BTC-EUR": c}, closed + s.H4
+        self.assertIn("CUMPĂRĂ", s.report(data, False, since=closed - s.H4, now=now))
+        self.assertNotIn("CUMPĂRĂ", s.report(data, False, since=closed + 60_000, now=now))
+
+    def test_stop_and_score(self):
+        c = series(110.0)
+        c.append((c[-1][0] + s.H4, 110.0, 110.0, 90.0, 95.0, 1.0))
+        text = s.report({"BTC-EUR": c}, True)
+        self.assertIn("STOP BTC", text)
+        score = next(l for l in text.splitlines() if "Scorul" in l)
+        self.assertNotIn("10.000 € (din", score)
+
+    def test_quiet_means_no_message(self):
+        c = series(100.0)
+        last = c[-1][0] + s.H4
+        self.assertEqual(s.report({"BTC-EUR": c}, False, since=last - 60_000, now=last + 60_000), "")
+
+
+if __name__ == "__main__":
+    unittest.main()

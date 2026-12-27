@@ -5,12 +5,18 @@ on:
   workflow_dispatch: {}      # butonul "Run workflow": trimite și starea curentă
 permissions:
   contents: read
+  actions: read              # ora ultimei rulări reușite
+concurrency: semnale
 jobs:
   semnale:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Ultima rulare reusita
+        run: echo "SINCE=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/semnale.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].run_started_at // ""' || true)" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: python3 lab/semnale.py ${{ github.event_name == 'workflow_dispatch' && '--status' || '' }}
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}

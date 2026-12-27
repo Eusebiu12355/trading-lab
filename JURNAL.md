@@ -133,4 +133,5 @@ Cerută de utilizator. Numai calcul pe tranzacții deja simulate; regula "fără
 - Cerute de utilizator, pentru paper trading în TradingView. Nu sunt strategii aprobate: TrendEMA și Breakout 4h au picat la validarea 2026 H1.
 - lab/semnale.py + .github/workflows/semnale.yml: la 4 ore, mesaj pe Telegram doar la semnal. Nu trimite ordine, nu are chei de bursă.
 - Verificat: pe 2026 H1 dă aceleași intrări ca Freqtrade (11/11 și 19/19).
+- Îmbunătățit: recuperează semnale ratate (24 h), sumă și stop în mesaj, rezumat zilnic, scorul robotului de la 27.12.2026. Teste: tests/test_semnale.py.
 - Neverificat: accesul la OKX de pe serverele GitHub și trimiterea pe Telegram.

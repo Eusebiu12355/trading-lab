@@ -3,6 +3,9 @@
 Aceleași reguli ca TrendEMA și BreakoutDonchian pe 4h (ambele RESPINSE la validarea 2026 H1).
 Fără fișiere de stare: poziția se reface de fiecare dată din ultimele lumânări.
 Folosire: python3 lab/semnale.py [--status]
+SINCE (ora ultimei rulări reușite, ISO) recuperează semnalele ratate din ultimele 24 de ore.
+Scorul robotului: 10.000 virtuali de la START, comision și slippage 0,25% pe parte.
+Scorul rămâne corect circa 4 luni de la START (cât istoric se încarcă).
 """
 
 import json
@@ -18,6 +21,9 @@ import risk  # noqa: E402
 
 PAIRS = ("BTC-EUR", "ETH-EUR")
 H4 = 4 * 3600 * 1000
+DAY = 6 * H4
+CAPITAL, FEE = 10_000, 0.0025
+START = int(datetime(2026, 12, 27, tzinfo=timezone.utc).timestamp() * 1000)
 
 
 def get(url, data=None):
@@ -74,42 +80,80 @@ def breakout(c):
 
 
 def replay(c, rule, start=400):
-    """Întoarce (poziția curentă sau None, evenimentele). Eveniment = (index, tip, preț, stop)."""
+    """Întoarce (poziția sau None, evenimentele). Poziție = (preț, stop, ts).
+
+    Eveniment = (index, tip, preț, poziția la care se referă).
+    """
     entry, exit_ = rule(c)
     a, pos, events = atr(c), None, []
     for i in range(start, len(c)):
-        _, _, _, low, close, volume = c[i]
+        ts, _, _, low, close, volume = c[i]
         if pos and low <= pos[1]:
-            events.append((i, "STOP", pos[1], pos[1]))
+            events.append((i, "STOP", pos[1], pos))
             pos = None
         elif pos and exit_[i]:
-            events.append((i, "VINDE", close, pos[1]))
+            events.append((i, "VINDE", close, pos))
             pos = None
         elif not pos and entry[i] and volume > 0:
-            pos = (close, close * (1 - risk.stop_distance(a[i], close)), c[i][0])
-            events.append((i, "CUMPĂRĂ", close, pos[1]))
+            pos = (close, close * (1 - risk.stop_distance(a[i], close)), ts)
+            events.append((i, "CUMPĂRĂ", close, pos))
     return pos, events
 
 
-def report(data, status):
-    lines = []
+def num(x):
+    return f"{x:,.0f}".replace(",", ".")
+
+
+def size(pos):
+    return risk.position_size(CAPITAL, 1 - pos[1] / pos[0])
+
+
+def result(entry, price):
+    return price * (1 - FEE) / (entry * (1 + FEE)) - 1
+
+
+def report(data, status, since=None, now=None):
+    """Textul mesajului sau "" dacă nu e nimic de spus."""
+    last = max(c[-1][0] for c in data.values()) + H4      # închiderea ultimei lumânări
+    now = now or last
+    since = max(since, now - DAY) if since else last - H4
+    status = status or (since - 8 * 3600_000) // DAY < (last - 8 * 3600_000) // DAY  # zilnic, 08:00 UTC
+    signals, state, score = [], [], CAPITAL
     for pair, c in data.items():
+        coin, price_now = pair.split("-")[0], c[-1][4]
         for name, rule in (("Trend", trend), ("Spargere", breakout)):
             pos, events = replay(c, rule)
-            for i, kind, price, stop in events:
-                if i != len(c) - 1:
+            for i, kind, price, p in events:
+                if kind != "CUMPĂRĂ" and p[2] + H4 >= START:
+                    score += size(p) * result(p[0], price)
+                closed_at = c[i][0] + H4
+                if closed_at <= since:
                     continue
-                icon = {"CUMPĂRĂ": "🟢", "VINDE": "🔴", "STOP": "🛑"}[kind]
-                extra = f", stop {stop:,.0f}" if kind == "CUMPĂRĂ" else ""
-                lines.append(f"{icon} {kind} {pair} ({name}): preț circa {price:,.0f} €{extra}")
-            if status:
-                state = f"în piață de la {pos[0]:,.0f}, stop {pos[1]:,.0f}" if pos else "pe dinafară"
-                lines.append(f"• {pair} {name}: {state} (acum {c[-1][4]:,.0f} €)")
-    if not lines:
+                late = f" (acum {round((now - closed_at) / 3600_000)}h)" if now - closed_at >= H4 else ""
+                if kind == "CUMPĂRĂ":
+                    signals.append(f"🟢 CUMPĂRĂ {coin} ({name}){late}\n   preț circa {num(price)} €, "
+                                   f"suma {num(size(p))} € din {num(CAPITAL)}, stop {num(p[1])} €")
+                else:
+                    icon = "🔴 VINDE" if kind == "VINDE" else "🛑 STOP"
+                    signals.append(f"{icon} {coin} ({name}){late}\n   preț circa {num(price)} €, "
+                                   f"rezultat {100 * result(p[0], price):+.1f}%")
+            if pos:
+                if pos[2] + H4 >= START:
+                    score += size(pos) * result(pos[0], price_now)
+                state.append(f"• {coin} {name}: în piață de la {num(pos[0])}, stop {num(pos[1])}, "
+                             f"acum {100 * result(pos[0], price_now):+.1f}%")
+            else:
+                state.append(f"• {coin} {name}: pe dinafară")
+    if not (signals or status):
         return ""
-    when = datetime.fromtimestamp((max(c[-1][0] for c in data.values()) + H4) / 1000, timezone.utc)
-    return "\n".join([f"Semnale de joacă, {when:%d.%m %H:%M} UTC", *lines,
-                      "Doar bani virtuali. Regulile au picat la validare."])
+    when = datetime.fromtimestamp(last / 1000, timezone.utc)
+    lines = [f"Semnale de joacă, {when:%d.%m %H:%M} UTC", *signals]
+    if status:
+        lines += ["", "Starea acum:", *state,
+                  "Prețuri: " + ", ".join(f"{p.split('-')[0]} {num(c[-1][4])} €" for p, c in data.items()),
+                  f"🤖 Scorul robotului: {num(score)} € (din {num(CAPITAL)})"]
+    lines.append("Doar bani virtuali. Regulile au picat la validare.")
+    return "\n".join(lines)
 
 
 def send(text):
@@ -134,7 +178,10 @@ def main():
         age = datetime.now(timezone.utc).timestamp() * 1000 - (c[-1][0] + H4)
         if len(c) < 500 or age > H4:
             sys.exit(f"Date incomplete sau vechi pentru {p}")
-    text = report(data, "--status" in sys.argv)
+    since = os.environ.get("SINCE")
+    since = since and datetime.fromisoformat(since.replace("Z", "+00:00")).timestamp() * 1000 - 120_000
+    now = datetime.now(timezone.utc).timestamp() * 1000
+    text = report(data, "--status" in sys.argv, since, now)
     if text:
         send(text)
     else:
