@@ -134,4 +134,5 @@ Cerută de utilizator. Numai calcul pe tranzacții deja simulate; regula "fără
 - lab/semnale.py + .github/workflows/semnale.yml: la 4 ore, mesaj pe Telegram doar la semnal. Nu trimite ordine, nu are chei de bursă.
 - Verificat: pe 2026 H1 dă aceleași intrări ca Freqtrade (11/11 și 19/19).
 - Îmbunătățit: recuperează semnale ratate (24 h), sumă și stop în mesaj, rezumat zilnic, scorul robotului de la 27.12.2026. Teste: tests/test_semnale.py.
-- Pus pe main; prima rulare GitHub reușită (OKX răspunde). Neverificat: trimiterea pe Telegram (lipsesc secretele).
+- Pus pe main; OKX răspunde de pe GitHub; trimiterea pe Telegram verificată (rulare manuală reușită).
+- Observat: GitHub sare rulări programate (2 în circa 20 de ore, în loc de 5), deci semnalele pot întârzia.
