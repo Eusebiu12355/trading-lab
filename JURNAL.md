@@ -140,3 +140,4 @@ Cerută de utilizator. Numai calcul pe tranzacții deja simulate; regula "fără
 ## 2026-12-27 - Panou într-un singur fișier
 - app/panou.html: prețuri live, semnalele robotului, cumpărare/vânzare cu bani virtuali, scor tu contra robot. Fără chei, nu trimite ordine.
 - Verificat: aceleași semnale ca lab/semnale.py; butoanele merg (cu date de la bursă puse în browser de test). Verificat: utilizatorul l-a deschis și arată prețuri live.
+- Verificarea e din oră în oră (înainte la 4 ore), circa 720 din 2.000 de minute gratuite pe lună.

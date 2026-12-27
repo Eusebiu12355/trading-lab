@@ -37,7 +37,7 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 
 ## Cod
 - `user_data/strategies/`: `risk.py` (limite), `lab_base.py` (bază comună), 3 strategii.
-- `lab/semnale.py` + `.github/workflows/semnale.yml`: semnale de joacă pe Telegram, rulează de pe `main` la 4 ore. Test: `tests/test_semnale.py`.
+- `lab/semnale.py` + `.github/workflows/semnale.yml`: semnale de joacă pe Telegram, rulează de pe `main` din oră în oră (GitHub poate întârzia). Test: `tests/test_semnale.py`.
 - `app/panou.html`: panou cu bani virtuali (se deschide direct în browser); logica repetă `lab/semnale.py`, deci se schimbă în ambele.
 - Teste: `python3 -m unittest tests/test_risk.py`. Backtest: `lab/backtest.sh` (în cloud `CLOUD=1`, circa 6 min), apoi `lab/raport.sh`.
 
