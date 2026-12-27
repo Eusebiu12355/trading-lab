@@ -80,3 +80,12 @@ Semne de fragilitate (analiză făcută după rulare, nu schimbă criteriile):
 - 60-70% din ieșiri sunt prin stop-loss.
 - Repere EUR: cumpără și ține +21,8% (scădere 50%), 50% investit +10,9% (32%). USDT: +56,9% (79%), DCA +74,1% (37%).
 - Validarea 2026 H1 și testul final sunt neatinse. Detalii: rapoarte/etapa3c-4h.txt. Se reface cu TFS=4h lab/backtest.sh și lab/raport.sh (într-un folder de rezultate gol).
+
+## 2026-12-27 - Etapa 4a: validare pe 2026 H1 (TrendEMA și BreakoutDonchian, 4h)
+Aprobată de utilizator. Stabilit ÎNAINTE de rulare:
+- Date nefolosite: BTC/EUR și ETH/EUR, 1 ianuarie - 30 iunie 2026. Aceleași strategii, parametri, limite și costuri. O singură rulare.
+- Trece, la cost de bază (0,25% pe parte): profit peste 0 și scădere maximă sub 15%. Sub 10 tranzacții: neconcludent (nu trece, nu se respinge).
+- Profit 0 sau mai mic, cu cel puțin 10 tranzacții: respinsă. Nu se ajustează după rezultat.
+- Cost dublu, fără cost și reperele: doar informativ.
+- Separat: lookahead-analysis și recursive-analysis pe perioada de construire. Orice problemă de "privit în viitor" anulează rezultatul.
+- Testul final (de la 1 iulie 2026) rămâne neatins.
