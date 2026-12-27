@@ -100,3 +100,13 @@ Rezultat: ambele RESPINSE.
 - lookahead-analysis (20 de semnale fiecare): fără probleme. recursive-analysis: ATR și SMA200 stabile; mediile EMA calculate în semnale nu sunt verificate de această unealtă.
 - Semnele de fragilitate de la 3c s-au confirmat. 2026 H1 este acum folosită: nu mai poate servi ca validare curată. Testul final rămâne neatins.
 - Detalii: rapoarte/etapa4a-validare.txt. Se reface cu OUT=backtest_results_val SETS=val TFS=4h lab/backtest.sh.
+
+## 2026-12-27 - Etapa 3d: trend lent săptămânal (idee nouă)
+Aprobat de utilizator, inclusiv limitele de risc schimbate DOAR pentru acest test. Stabilit ÎNAINTE de descărcare și rulare:
+- Regula (BTC și ETH separat): după închiderea de duminică (UTC), dacă închiderea săptămânii e peste media ultimelor 20 de închideri săptămânale, cumpără sau păstrează; altfel vinde. Execuție luni.
+- 20% din capital pe monedă, stop de urgență 20% (în loc de risc 0,5% și stop 1-3%). Restul regulilor rămân.
+- Date: BTC/USDT și ETH/USDT, lumânări zilnice, până la 31 decembrie 2020. Dacă datele încep după 1 ianuarie 2019, ideea rămâne netestată.
+- O singură rulare, fără reglaje. Cost 0,25% pe parte.
+- Trece numai dacă: profit peste 0 ȘI scădere maximă sub jumătate din cea a reperului "cumpără și ține 40% (20% + 20%)". Scăderea se măsoară zi de zi, cu pozițiile deschise.
+- Dacă trece: e doar candidată.
+- Limite: perioada nu a fost folosită în teste, dar istoria crypto din 2018-2020 e cunoscută public; vor fi puține tranzacții.
