@@ -1,0 +1,17 @@
+name: Semnale de joaca
+on:
+  schedule:
+    - cron: "7 */4 * * *"    # la câteva minute după închiderea lumânării de 4h (UTC)
+  workflow_dispatch: {}      # butonul "Run workflow": trimite și starea curentă
+permissions:
+  contents: read
+jobs:
+  semnale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 lab/semnale.py ${{ github.event_name == 'workflow_dispatch' && '--status' || '' }}
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

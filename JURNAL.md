@@ -128,3 +128,9 @@ Cerută de utilizator. Numai calcul pe tranzacții deja simulate; regula "fără
 - Tot contul, 10x: Spargere 4h 1.000 -> 357 (2021-24, scădere 99%) și -> 96 (2026 H1). Revenire 4h -> 0.
 - Unele combinații arată sume uriașe (săptămânal 3x -> 30.574), pe o singură perioadă favorabilă.
 - Scăderile sunt subestimate (doar după tranzacții închise). Detalii: rapoarte/levier.txt, lab/levier.py.
+
+## 2026-12-27 - Semnale pe telefon (joacă, bani virtuali)
+- Cerute de utilizator, pentru paper trading în TradingView. Nu sunt strategii aprobate: TrendEMA și Breakout 4h au picat la validarea 2026 H1.
+- lab/semnale.py + .github/workflows/semnale.yml: la 4 ore, mesaj pe Telegram doar la semnal. Nu trimite ordine, nu are chei de bursă.
+- Verificat: pe 2026 H1 dă aceleași intrări ca Freqtrade (11/11 și 19/19).
+- Neverificat: accesul la OKX de pe serverele GitHub și trimiterea pe Telegram.
