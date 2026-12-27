@@ -110,3 +110,14 @@ Aprobat de utilizator, inclusiv limitele de risc schimbate DOAR pentru acest tes
 - Trece numai dacă: profit peste 0 ȘI scădere maximă sub jumătate din cea a reperului "cumpără și ține 40% (20% + 20%)". Scăderea se măsoară zi de zi, cu pozițiile deschise.
 - Dacă trece: e doar candidată.
 - Limite: perioada nu a fost folosită în teste, dar istoria crypto din 2018-2020 e cunoscută public; vor fi puține tranzacții.
+
+Rezultat: NU TRECE (scăderea). Respinsă după criteriile scrise.
+| 10 iun 2018 - 31 dec 2020, USDT | profit | scădere max (zilnic) |
+|---|---|---|
+| Trend săptămânal | +143,6% | 30,3% |
+| Cumpără și ține 40% | +61,7% | 28,6% |
+- Cerut: scădere sub 14,3%. Profitul e mai mare decât reperul, dar scăderea nu e mai mică.
+- Doar 8 tranzacții; câștigul vine mai ales din pozițiile din 2020, închise forțat la final (+223%, +307%). O poziție oprită de stopul de urgență (martie 2020).
+- Scăderea de 30,3% (iun 2019 - apr 2020) depășește și pragul de oprire de 15% al proiectului.
+- lookahead-analysis (6 semnale): fără probleme.
+- Nu se reglează după rezultat. Detalii: rapoarte/etapa3d-saptamanal.txt; se reface cu lab/test_saptamanal.sh (date: TF=1d, 20170101- USDT, --prepend).
