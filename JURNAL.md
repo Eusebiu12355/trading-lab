@@ -136,3 +136,7 @@ Cerută de utilizator. Numai calcul pe tranzacții deja simulate; regula "fără
 - Îmbunătățit: recuperează semnale ratate (24 h), sumă și stop în mesaj, rezumat zilnic, scorul robotului de la 27.12.2026. Teste: tests/test_semnale.py.
 - Pus pe main; OKX răspunde de pe GitHub; trimiterea pe Telegram verificată (rulare manuală reușită).
 - Observat: GitHub sare rulări programate (2 în circa 20 de ore, în loc de 5), deci semnalele pot întârzia.
+
+## 2026-12-27 - Panou într-un singur fișier
+- app/panou.html: prețuri live, semnalele robotului, cumpărare/vânzare cu bani virtuali, scor tu contra robot. Fără chei, nu trimite ordine.
+- Verificat: aceleași semnale ca lab/semnale.py; butoanele merg (cu date de la bursă puse în browser de test). Neverificat: preluarea live din browserul utilizatorului.
