@@ -65,3 +65,18 @@ Aprobat de utilizator. Stabilit ÎNAINTE de descărcarea datelor de 4h și de ru
 - Cost dublu, fără cost și reperele: doar informativ.
 - Dacă nu trece niciuna: 4h se respinge. Dacă trece vreuna: e doar candidată; validarea 2026 H1 se face separat, cu acordul utilizatorului.
 - Limite știute dinainte: a treia rundă pe aceeași perioadă (risc de noroc); stop-ul rămâne 1-3%, probabil strâns pentru 4h; încălzirea de 400 de lumânări scurtează perioada cu circa 2 luni.
+
+Rezultat: 2 din 3 trec criteriile. Sunt doar candidate, nu strategii dovedite.
+| 4h, cost de bază | EUR profit / scădere | USDT profit / scădere | tranzacții | verdict |
+|---|---|---|---|---|
+| TrendEMA | +15,6% / 4,4% | +76,3% / 10,5% | 113 | trece |
+| BreakoutDonchian | +14,1% / 5,7% | +40,7% / 11,0% | 164 | trece |
+| RevenireRSI | -6,0% / 10,7% | -28,5% / 31,0% | 327 | respinsă |
+
+Semne de fragilitate (analiză făcută după rulare, nu schimbă criteriile):
+- Pe EUR, fără cele mai bune 3 tranzacții, ambele candidate sunt pe pierdere (Trend -80 €, Breakout -46 €).
+- Pe EUR, câștigul vine din 2024; în 2025: Trend -15 €, Breakout +22 €. Pe EUR sunt doar 27 și 43 de tranzacții.
+- USDT 2022: ambele pierd (-112 € și -67 €). Cu opririle active, ambele ar fi intrat în pauza de 10% în 2022.
+- 60-70% din ieșiri sunt prin stop-loss.
+- Repere EUR: cumpără și ține +21,8% (scădere 50%), 50% investit +10,9% (32%). USDT: +56,9% (79%), DCA +74,1% (37%).
+- Validarea 2026 H1 și testul final sunt neatinse. Detalii: rapoarte/etapa3c-4h.txt. Se reface cu TFS=4h lab/backtest.sh și lab/raport.sh (într-un folder de rezultate gol).

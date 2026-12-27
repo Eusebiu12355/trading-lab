@@ -11,7 +11,7 @@ run() {  # strategie tf set comision eticheta
   name="$1-$2-$3-$5"; out="user_data/$RES/$name"; rm -rf "$out"; mkdir -p "$out"; chmod 777 "$out"
   printf '{"lab_trend_filter":%s,"stake_currency":"%s","lab_halts":false,"exchange":{"pair_whitelist":["%s","%s"]}}' \
     $FILTER $stake ${pairs% *} ${pairs#* } > "$out/override.json"
-  detail=""; [ "$2" = 1h ] && detail="--timeframe-detail 15m"
+  detail=""; [ "$2" != 15m ] && detail="--timeframe-detail 15m"
   docker run --rm -e HTTPS_PROXY -v "$PWD/user_data:/freqtrade/user_data" $CLOUD_ARGS freqtradeorg/freqtrade:2026.11 \
     backtesting --config user_data/config.json --config "$out/override.json" $CLOUD_CFG \
     --strategy "$1" --timeframe "$2" $detail --timerange $range --fee "$4" --cache none --export trades \

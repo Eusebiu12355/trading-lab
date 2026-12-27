@@ -12,7 +12,7 @@ import pandas as pd
 START_FINAL = pd.Timestamp("2026-07-01", tz="UTC")
 DATA = Path(sys.argv[1] if len(sys.argv) > 1 else "/freqtrade/user_data/data")
 SRC = DATA / "myokx"
-STEP = {"15m": pd.Timedelta("15min"), "1h": pd.Timedelta("1h"), "1d": pd.Timedelta("1d")}
+STEP = {"15m": pd.Timedelta("15min"), "1h": pd.Timedelta("1h"), "4h": pd.Timedelta("4h"), "1d": pd.Timedelta("1d")}
 
 
 def check(df: pd.DataFrame, step: pd.Timedelta) -> dict:
@@ -49,6 +49,12 @@ def main() -> None:
         q = data[pair, "15m"].set_index("date")["close"]
         r = q.resample("1h").agg(["last", "count"])
         j = r[r["count"] == 4].join(data[pair, "1h"].set_index("date")["close"], how="inner")
+        print(f"  {pair}: {(((j['last'] / j['close']) - 1).abs() > 1e-4).sum()} din {len(j)}")
+
+    print("\n4h refăcut din 15m (ferestre complete, diferență de închidere > 0,01%):")
+    for pair in sorted({p for p, tf in data if tf == "4h"}):
+        r = data[pair, "15m"].set_index("date")["close"].resample("4h").agg(["last", "count"])
+        j = r[r["count"] == 16].join(data[pair, "4h"].set_index("date")["close"], how="inner")
         print(f"  {pair}: {(((j['last'] / j['close']) - 1).abs() > 1e-4).sum()} din {len(j)}")
 
     for coin in ("BTC", "ETH"):

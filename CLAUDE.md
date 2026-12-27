@@ -26,7 +26,7 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 
 ## Pornire
 - Repository privat: `Eusebiu12355/trading-lab`, ramura `main`. Împinge după fiecare etapă.
-- Sesiune nouă: datele nu sunt în git (`CLOUD=1 lab/descarca.sh 20240801- BTC/EUR ETH/EUR`, `CLOUD=1 lab/descarca.sh 20210101- BTC/USDT ETH/USDT`, `TF=1d` cu 20231101- EUR și 20200101- USDT, apoi `lab/verifica.sh`); `.env` se face din `.env.example`.
+- Sesiune nouă: datele nu sunt în git (`TF="15m 1h 4h"`: `CLOUD=1 lab/descarca.sh 20240801- BTC/EUR ETH/EUR`, `CLOUD=1 lab/descarca.sh 20210101- BTC/USDT ETH/USDT`, `TF=1d` cu 20231101- EUR și 20200101- USDT, apoi `lab/verifica.sh`); `.env` se face din `.env.example` (parola și cheia JWT completate, altfel nu pornește).
 - Rețeaua mediului trebuie să permită `eea.okx.com` și `www.okx.com`.
 - Pe calculator: `docker compose up -d`, panou la http://127.0.0.1:8080, parola în `.env`.
 - În cloud: pornește `dockerd`, apoi `docker compose --project-directory . -f docker-compose.yml -f cloud/compose.yml up -d`.
@@ -40,4 +40,4 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - Teste: `python3 -m unittest tests/test_risk.py`. Backtest: `lab/backtest.sh` (în cloud `CLOUD=1`, circa 6 min), apoi `lab/raport.sh`.
 
 ## Stare
-Etapa 3 și 3b (filtru de trend, `TREND=1`) terminate: nicio combinație pe 15m/1h nu trece. Validarea 2026 H1 și testul final sunt neatinse. Se așteaptă decizia utilizatorului (propunere: aceleași strategii pe 4h, o singură încercare, criterii scrise înainte). Vezi JURNAL.md.
+Etapa 3c (4h) terminată: TrendEMA și BreakoutDonchian trec criteriile pe perioada de construire, dar sunt fragile (vezi JURNAL.md). RevenireRSI respinsă. Validarea 2026 H1 și testul final sunt neatinse. Se așteaptă decizia utilizatorului (propunere: validare 2026 H1 pentru cele două, criterii scrise înainte).
