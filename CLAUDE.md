@@ -39,7 +39,7 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - `user_data/strategies/`: `risk.py` (limite), `lab_base.py` (bază comună), 3 strategii.
 - `lab/semnale.py` + `.github/workflows/semnale.yml`: 4 roboți de joacă (Trend, Spargere, Elan, Forex) pe Telegram, rulează de pe `main` din oră în oră (GitHub poate întârzia). Test: `tests/test_semnale.py`.
 - `app/panou.html`: panou doar de privit, pentru robot (fără cumpărare manuală); logica repetă `lab/semnale.py`, deci se schimbă în ambele. Copie pentru telefon: `index.html` în repository-ul `Eusebiu12355/trading-panou` (de actualizat la fiecare schimbare).
-- `lab/agent.py`: al 5-lea jucător, agentul AI (o decizie pe zi, `agent/decizii.json` pe ramura `claude/focused-knuth-okrnpi`; workflow-ul de pe `main` o citește de acolo). Deciziile vechi nu se modifică niciodată. Nu apare în panou.
+- `lab/agent.py`: al 5-lea jucător, agentul AI (o decizie pe zi în 3 pași din 2026-12-29: grafic (media 200 zile), știri de pe net, decizie; `agent/decizii.json` pe ramura `claude/focused-knuth-okrnpi`; workflow-ul de pe `main` o citește de acolo). Deciziile vechi nu se modifică niciodată. Nu apare în panou.
 - Teste: `python3 -m unittest tests/test_risk.py`. Backtest: `lab/backtest.sh` (în cloud `CLOUD=1`, circa 6 min), apoi `lab/raport.sh`.
 
 ## Stare

@@ -69,6 +69,12 @@ def main():
             print(f"  4h: EMA20 {s.ema(close, 20)[-1]:.0f}, EMA100 {s.ema(close, 100)[-1]:.0f}, "
                   f"ATR {s.atr(c)[-1]:.0f}; 30z maxim {max(x[2] for x in c[-180:]):.0f}, "
                   f"minim {min(x[3] for x in c[-180:]):.0f}")
+            d = s.get(f"https://eea.okx.com/api/v5/market/candles?instId={p}&bar=1Dutc&limit=300")["data"]
+            zile = [float(r[4]) for r in reversed(d) if r[8] == "1"]
+            ma, ma_veche = sum(zile[-200:]) / 200, sum(zile[-220:-20]) / 200
+            print(f"  zilnic: media 200 = {ma:.0f} ({'urcă' if ma > ma_veche else 'coboară'} față de acum 20 de zile), "
+                  f"prețul {'peste' if price[p] > ma else 'sub'} ea; schimbare pe 3 luni "
+                  f"{100 * (price[p] / zile[-90] - 1):+.1f}%")
             print("  închideri zilnice (14):", " ".join(f"{x:.0f}" for x in close[-79::6]))
             print("  poziția:", f"cumpărat la {pos['price']:.0f}, stop {pos['stop']:.0f}, "
                   f"acum {100 * result(pos['price'], price[p]):+.1f}%" if pos else "nimic")
