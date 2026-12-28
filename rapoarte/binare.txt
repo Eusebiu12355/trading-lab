@@ -1,0 +1,18 @@
+87840 minute. Ca să ieși pe zero trebuie peste 52.1% ghicite.
+noiembrie
+  urmează ultimul minut          49.41% din 21797
+  invers față de ultimul minut   50.59% din 21797
+  trend (media 20)               49.71% din 21895
+  RSI 30/70                      52.80% din 1873
+  tip scanner (trend + pantă)    49.21% din 15346
+decembrie
+  urmează ultimul minut          48.57% din 21122
+  invers față de ultimul minut   51.43% din 21122
+  trend (media 20)               48.14% din 21724
+  RSI 30/70                      54.98% din 1677
+  tip scanner (trend + pantă)    48.16% din 15002
+Cont de 1000, ghicești jumătate (caz tipic):
+  miză 1%, 100 pariuri: 956
+  miză 1%, 500 pariuri: 800
+  miză 5%, 100 pariuri: 729
+  miză 5%, 500 pariuri: 206

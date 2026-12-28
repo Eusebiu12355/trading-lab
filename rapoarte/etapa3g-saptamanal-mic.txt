@@ -1,0 +1,3 @@
+Regula, cu comisioane: profit +39.6%, scădere max 20.5%, 26 tranzacții, 11 pe plus, final 1396
+Regula, comision dublu: profit +39.2%, scădere max 20.6%, 26 tranzacții, 11 pe plus, final 1392
+Reper cumpără și ține 20%: profit +50.3%, scădere max 40.6%

@@ -174,3 +174,6 @@ Rezultat: NU TRECE, respinsă. +180,8% în 2021-2025, scădere maximă 53,5% (ce
 Stabilit ÎNAINTE de rulare, o singură dată fiecare:
 - 3g (lab/test_saptamanal_mic.py): regula de la 3d, neschimbată, cu 10% pe monedă în loc de 20%, pe 2021-2025 (nefolosit la 3d). Trece: profit peste 0, scădere maximă sub 15% și sub jumătate din cea a reperului "cumpără și ține 20%".
 - Binare (lab/test_binare.py): 5 reguli simple pe BTC, lumânări de 1 minut, nov-dec 2025, pariu pe 2 minute, plată 92%. O regulă "ar merge" doar dacă ghicește peste 52,1% în AMBELE luni. Piață reală, nu prețurile OTC ale platformelor.
+Rezultat 3g: NU TRECE. +39,6%, scădere 20,5% (cerut sub 15% și sub 20,3%), 26 de tranzacții; reper +50,3% (scădere 40,6%).
+Rezultat binare: 4 reguli sub 52,1%. "RSI 30/70" trece nota: 52,8% (nov), 55,0% (dec). Este 1 din 5 reguli, deci poate fi noroc.
+Verificare suplimentară, stabilită ÎNAINTE de rulare: aceeași regulă pe sep și oct 2025; ca să rămână în picioare trebuie peste 52,1% în ambele. Informativ: cu pariu pus cu 1 minut mai târziu.
