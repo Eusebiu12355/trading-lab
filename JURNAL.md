@@ -195,3 +195,7 @@ Stabilit ÎNAINTE de rulare (rapoarte/criterii_aur.md, lab/test_aur.py): XAUT-US
 Rezultat: B RESPINS pe ambele. 15m, cost 0,25%: A -94,5% (2220 tranzacții), B nu ia niciun semnal. 4h: A -1,1% (96), B -0,6% (13). La cost 0,10%, 4h: A +6,2%, B +2,5%; 15m: A -70,7%. Cumpără-și-ține aur: +95% / +74%.
 Fără taxe (verificare în plus): 15m -17,1%, 4h +9,9%. Învățarea nu creează câștig; aici doar ia mai puține semnale. Nu s-a testat aur la broker (costuri și levier diferite). Detalii: rapoarte/test_aur.md.
 - 2026-12-28: al cincilea jucător, agentul AI (Claude hotărăște o dată pe zi, BTC și ETH în EUR, bani de joacă, lab/agent.py). Cerut de utilizator. Experiment înainte, nu strategie aprobată; în 3 luni deciziile vor fi puține, deci un plus poate fi noroc.
+
+## 2026-12-28 - Cele 3 tipare din videoul readthecandles (cerut de utilizator)
+Stabilit ÎNAINTE de rulare (rapoarte/criterii_tipare.md, lab/test_tipare.py): pauza din trend, spargere și retestare, păcăleala de sub podea; BTC și ETH în USDT, 1h, 2021 - iun 2026; țintă 2R.
+Rezultat: toate RESPINSE. La 0,25% pe parte, 2021-2025: -73,3% / -37,0% / -14,4%; 2026 H1 toate negative. Câștigate 31-36% (la țintă 2R pragul fără taxe e 33%). Fără taxe: cam zero (-0,06R, -0,02R, +0,10R); taxele iau 0,3-0,5R pe tranzacție. Traducerea în reguli e a noastră. Detalii: rapoarte/test_tipare.md.
