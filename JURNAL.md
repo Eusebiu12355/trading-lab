@@ -177,3 +177,4 @@ Stabilit ÎNAINTE de rulare, o singură dată fiecare:
 Rezultat 3g: NU TRECE. +39,6%, scădere 20,5% (cerut sub 15% și sub 20,3%), 26 de tranzacții; reper +50,3% (scădere 40,6%).
 Rezultat binare: 4 reguli sub 52,1%. "RSI 30/70" trece nota: 52,8% (nov), 55,0% (dec). Este 1 din 5 reguli, deci poate fi noroc.
 Verificare suplimentară, stabilită ÎNAINTE de rulare: aceeași regulă pe sep și oct 2025; ca să rămână în picioare trebuie peste 52,1% în ambele. Informativ: cu pariu pus cu 1 minut mai târziu.
+Rezultat verificare: pe loc 52,3% (sep), 54,3% (oct), 53,1% (nov), 55,0% (dec): rămâne peste 52,1% în sep și oct. Cu 1 minut întârziere: 52,8 / 53,9 / 51,7 / 53,4%. Avantaj mic, doar pe piața reală BTC din 2025; nu spune nimic despre prețurile OTC. Nu e strategie aprobată, fără bani reali. Toate cele 3 idei noi au picat: căutarea se oprește, cum s-a stabilit.
