@@ -185,3 +185,5 @@ Peste limita de 3 idei, pentru că e o regulă concretă de verificat. Stabilit 
 - BTC ETH SOL BNB XRP, USDT, OKX. Limitele proiectului: risc 0,5%, max 25% pe poziție, 2 poziții.
 - Trece, la 0,25% pe parte: 2021-2025 profit peste 0, scădere sub 15%, cel puțin 100 de tranzacții, ȘI profit peste 0 în ian-iun 2026. O singură rulare.
 - Limite: autorul spune că a încercat sute de setări; aurul și EUR/USD din video nu le avem; monede care au supraviețuit.
+
+Rezultat: NU TRECE. 2021-2025: +165,8%, scădere 17,1% (cerut sub 15%), 165 de tranzacții, 19% câștigate, PF 2,70. Ian-iun 2026: -7,7%, 21 de tranzacții. Cea mai bună pe trecut de până acum, dar pică pe ambele condiții. Sensibilă: fără condiția de spargere la ieșire, profitul scade la +38,8%. Detalii: rapoarte/etapa3h-video.txt.

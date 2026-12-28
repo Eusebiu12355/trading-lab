@@ -1,0 +1,25 @@
+BTC: 2020-08-27 - 2026-06-30
+ETH: 2020-08-27 - 2026-06-30
+SOL: 2020-09-30 - 2026-06-30
+BNB: 2022-12-21 - 2026-06-30
+XRP: 2020-08-27 - 2026-06-30
+PRINCIPAL (ieșire = opusul exact)
+  2021-2025, comision 0.25%        profit +165.8%  scădere 17.1%  165 tranz.  câștigă  19%  PF 2.70  total +262R  fără cele mai bune 3: +69R
+  ian-iun 2026, comision 0.25%     profit   -7.7%  scădere 12.9%   21 tranz.  câștigă  10%  PF 0.21  total -18R  fără cele mai bune 3: -22R
+  2021-2025, comision 0.10%        profit +189.4%  scădere 17.1%  165 tranz.  câștigă  20%  PF 3.03  total +282R  fără cele mai bune 3: +88R
+  ian-iun 2026, comision 0.10%     profit   -6.5%  scădere 11.8%   21 tranz.  câștigă  10%  PF 0.26  total -15R  fără cele mai bune 3: -20R
+  doar 2021, comision 0.25%        profit  +24.7%  scădere  9.8%   37 tranz.  câștigă  19%  PF 2.47  total +48R  fără cele mai bune 3: -5R
+  doar 2022, comision 0.25%        profit   -8.2%  scădere 14.1%   27 tranz.  câștigă  15%  PF 0.34  total -17R  fără cele mai bune 3: -25R
+  doar 2023, comision 0.25%        profit  +84.2%  scădere 14.6%   38 tranz.  câștigă  21%  PF 5.82  total +179R  fără cele mai bune 3: -14R
+  doar 2024, comision 0.25%        profit  +26.0%  scădere  9.1%   29 tranz.  câștigă  21%  PF 3.35  total +57R  fără cele mai bune 3: -16R
+  doar 2025, comision 0.25%        profit   +4.0%  scădere  8.8%   38 tranz.  câștigă  18%  PF 1.29  total +11R  fără cele mai bune 3: -27R
+informativ (ieșire fără spargere)
+  2021-2025, comision 0.25%        profit  +38.8%  scădere 16.8%  233 tranz.  câștigă  27%  PF 1.55  total +103R  fără cele mai bune 3: +28R
+  ian-iun 2026, comision 0.25%     profit  -11.3%  scădere 12.6%   27 tranz.  câștigă   7%  PF 0.09  total -27R  fără cele mai bune 3: -29R
+  2021-2025, comision 0.10%        profit  +56.2%  scădere 15.1%  233 tranz.  câștigă  29%  PF 1.77  total +130R  fără cele mai bune 3: +54R
+  ian-iun 2026, comision 0.10%     profit   -9.7%  scădere 11.2%   27 tranz.  câștigă   7%  PF 0.12  total -23R  fără cele mai bune 3: -26R
+  doar 2021, comision 0.25%        profit  +13.9%  scădere 10.8%   52 tranz.  câștigă  31%  PF 1.69  total +27R  fără cele mai bune 3: -2R
+  doar 2022, comision 0.25%        profit   -5.1%  scădere  9.7%   29 tranz.  câștigă  21%  PF 0.64  total -9R  fără cele mai bune 3: -23R
+  doar 2023, comision 0.25%        profit   +8.1%  scădere 11.3%   63 tranz.  câștigă  32%  PF 1.76  total +38R  fără cele mai bune 3: -16R
+  doar 2024, comision 0.25%        profit   +8.6%  scădere 10.3%   49 tranz.  câștigă  20%  PF 1.61  total +24R  fără cele mai bune 3: -21R
+  doar 2025, comision 0.25%        profit   +8.9%  scădere  8.3%   41 tranz.  câștigă  27%  PF 1.64  total +22R  fără cele mai bune 3: -17R
