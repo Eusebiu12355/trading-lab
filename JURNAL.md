@@ -143,3 +143,4 @@ Cerută de utilizator. Numai calcul pe tranzacții deja simulate; regula "fără
 - Verificarea e din oră în oră (înainte la 4 ore), circa 720 din 2.000 de minute gratuite pe lună.
 - Panou: sincronizare prin Telegram CloudStorage când e deschis din bot (testat cu Telegram simulat, nu pe dispozitive reale).
 - Panoul e public: https://eusebiu12355.github.io/trading-panou/ (repo trading-panou); buton "Panou" adăugat în botul Telegram. Sincronizarea pe dispozitive reale: neverificată.
+- Panou: fila cu graficul TradingView (widget oficial, doar de privit). Testat cu widget înlocuit; cel real îl vede utilizatorul.
