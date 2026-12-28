@@ -142,3 +142,4 @@ Cerută de utilizator. Numai calcul pe tranzacții deja simulate; regula "fără
 - Verificat: aceleași semnale ca lab/semnale.py; butoanele merg (cu date de la bursă puse în browser de test). Verificat: utilizatorul l-a deschis și arată prețuri live.
 - Verificarea e din oră în oră (înainte la 4 ore), circa 720 din 2.000 de minute gratuite pe lună.
 - Panou: sincronizare prin Telegram CloudStorage când e deschis din bot (testat cu Telegram simulat, nu pe dispozitive reale).
+- Panoul e public: https://eusebiu12355.github.io/trading-panou/ (repo trading-panou); buton "Panou" adăugat în botul Telegram. Sincronizarea pe dispozitive reale: neverificată.
