@@ -145,3 +145,7 @@ Cerută de utilizator. Numai calcul pe tranzacții deja simulate; regula "fără
 - Panoul e public: https://eusebiu12355.github.io/trading-panou/ (repo trading-panou); buton "Panou" adăugat în botul Telegram. Sincronizarea pe dispozitive reale: neverificată.
 - Panou: fila cu graficul TradingView (widget oficial, doar de privit). Testat cu widget înlocuit; cel real îl vede utilizatorul.
 - Cerut de utilizator: scos contul manual, sincronizarea și TradingView; panoul arată doar robotul. Mesajele Telegram rescrise în vorbe simple.
+
+## 2026-12-28 - Clasament pe ritmuri (informativ, cerut de utilizator)
+- Toate cele 3 reguli pe 15m, 1h, 4h, și pe 2026 H1: toate cele 9 sunt pe minus (-1% până la -39%). Detalii: rapoarte/clasament-2026h1.txt.
+- Cu cât ritmul e mai des, cu atât pierderea e mai mare. Testul final rămâne neatins.

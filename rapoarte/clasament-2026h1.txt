@@ -1,0 +1,27 @@
+       strategie  tf set cost  nr profit scadere castig%   pf stop%
+BreakoutDonchian 15m val baza 284  -33.4    34.4    18.0 0.40  38.7
+BreakoutDonchian  1h val baza  66  -12.9    15.2    19.7 0.39  65.2
+BreakoutDonchian  4h val baza  19   -6.8     7.4    10.5 0.27  78.9
+     RevenireRSI 15m val baza 381  -39.1    39.4    28.9 0.27  39.9
+     RevenireRSI  1h val baza 130  -18.9    21.2    36.9 0.40  55.4
+     RevenireRSI  4h val baza  49  -11.2    11.2    24.5 0.43  73.5
+        TrendEMA 15m val baza 229  -30.3    30.3    16.2 0.33  36.7
+        TrendEMA  1h val baza  62  -12.0    12.7    17.7 0.39  64.5
+        TrendEMA  4h val baza  11   -1.2     3.9    18.2 0.70  54.5
+
+Verificarea limitelor (cost de bază):
+                  rulare  max_deschise poz_max  intrari_peste_limita_zi    pauza10   oprire15 cea_mai_rea
+BreakoutDonchian 15m val             2    24.7                        0 2026-02-17 2026-03-23        -2.1
+ BreakoutDonchian 1h val             2    24.7                        0 2026-05-03 2026-06-30        -3.4
+ BreakoutDonchian 4h val             2    24.7                        0          -          -        -3.5
+     RevenireRSI 15m val             2    24.7                        0 2026-01-31 2026-02-11        -3.3
+      RevenireRSI 1h val             2    24.7                        0 2026-02-01 2026-05-17        -3.5
+      RevenireRSI 4h val             2    24.7                        0 2026-02-05          -        -3.5
+        TrendEMA 15m val             2    24.7                        0 2026-02-19 2026-04-03        -2.2
+         TrendEMA 1h val             2    24.7                        0 2026-05-24          -        -3.2
+         TrendEMA 4h val             2    24.7                        0          -          -        -3.5
+
+Repere (cost 0,25% la cumpărare):
+  val Cumpără și ține (100%)   profit   -38.5%  scădere max  46.2%   (din 2026-01-01)
+  val Cumpără și ține (50%)    profit   -19.3%  scădere max  24.6%   (din 2026-01-01)
+  val DCA lunar                profit   -24.1%  scădere max  28.9%   (din 2026-01-01)
