@@ -188,3 +188,4 @@ Peste limita de 3 idei, pentru că e o regulă concretă de verificat. Stabilit 
 
 Rezultat: NU TRECE. 2021-2025: +165,8%, scădere 17,1% (cerut sub 15%), 165 de tranzacții, 19% câștigate, PF 2,70. Ian-iun 2026: -7,7%, 21 de tranzacții. Cea mai bună pe trecut de până acum, dar pică pe ambele condiții. Sensibilă: fără condiția de spargere la ieșire, profitul scade la +38,8%. Detalii: rapoarte/etapa3h-video.txt.
 - 2026-12-28: al treilea robot, Elan (regula din 3h), pe bani de joacă, alături de Trend și Spargere; fiecare cu scorul lui, numai BTC și ETH în EUR (testul a fost pe 5 monede în USDT). Urmărire înainte, nu strategie aprobată.
+- 2026-12-28: al patrulea robot, Forex (regula Trend pe EUR/USD și GBP/USD, Kraken), pe bani de joacă. NETESTAT pe istoric. Scorul lui e corect doar circa 87 de zile (Kraken dă 720 de lumânări); al celorlalți circa 4 luni.

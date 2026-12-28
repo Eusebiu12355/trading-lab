@@ -1,6 +1,7 @@
 """Semnale pentru joacă (bani virtuali), trimise pe Telegram. Nu cumpără și nu vinde nimic.
 
-Trei roboți pe 4h, fiecare cu banii lui: Trend, Spargere și Elan. Toate trei regulile au PICAT la test.
+Roboți pe 4h, fiecare cu banii lui: Trend, Spargere, Elan (BTC, ETH) și Forex (regula Trend pe
+EUR/USD și GBP/USD, prețuri Kraken). Regulile au PICAT la test; pe forex nu sunt testate deloc.
 Fără fișiere de stare: poziția se reface de fiecare dată din ultimele lumânări.
 Folosire: python3 lab/semnale.py [--status]
 SINCE (ora ultimei rulări reușite, ISO) recuperează semnalele ratate din ultimele 24 de ore.
@@ -21,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "user_data" / "stra
 import risk  # noqa: E402
 
 PAIRS = ("BTC-EUR", "ETH-EUR")
+FX = ("EURUSD", "GBPUSD")
 H4 = 4 * 3600 * 1000
 DAY = 6 * H4
 CAPITAL, FEE = 10_000, 0.0025
@@ -45,6 +47,13 @@ def candles(pair, pages=4):
                 rows[int(r[0])] = (int(r[0]), *map(float, r[1:6]))
         after = f"&after={data[-1][0]}"
     return [rows[k] for k in sorted(rows)]
+
+
+def fx_candles(pair, now):
+    """Lumânări 4h închise de pe Kraken (cel mult 720), în aceeași formă ca mai sus."""
+    result = get(f"https://api.kraken.com/0/public/OHLC?pair={pair}&interval=240")["result"]
+    rows = next(v for k, v in result.items() if k != "last")
+    return [(r[0] * 1000, *map(float, (r[1], r[2], r[3], r[4], r[6]))) for r in rows if r[0] * 1000 + H4 <= now]
 
 
 def ema(values, n):
@@ -123,6 +132,23 @@ def num(x):
     return f"{x:,.0f}".replace(",", ".")
 
 
+def coin(pair):
+    return f"{pair[:3]}/{pair[3:]}" if pair in FX else pair.split("-")[0]
+
+
+def price(pair, x):
+    return f"{x:.4f} $" if pair in FX else f"{num(x)} €"
+
+
+def money(name, x):
+    return f"{num(x)} {'$' if name == 'Forex' else '€'}"
+
+
+def robots(pair):
+    """(nume, regulă, prima lumânare). Forex pornește mai devreme: Kraken dă doar 720 de lumânări."""
+    return [("Forex", trend, 200)] if pair in FX else [(n, r, 400) for n, r in ROBOTS]
+
+
 def size(pos):
     return risk.position_size(CAPITAL, 1 - pos[1] / pos[0])
 
@@ -137,41 +163,41 @@ def report(data, status, since=None, now=None):
     now = now or last
     since = max(since, now - DAY) if since else last - H4
     status = status or (since - 8 * 3600_000) // DAY < (last - 8 * 3600_000) // DAY  # zilnic, 08:00 UTC
-    signals, state, score = [], [], {name: CAPITAL for name, _ in ROBOTS}
+    signals, state, score = [], [], {name: CAPITAL for pair in data for name, _, _ in robots(pair)}
     for pair, c in data.items():
-        coin, price_now = pair.split("-")[0], c[-1][4]
-        for name, rule in ROBOTS:
-            pos, events = replay(c, rule)
-            for i, kind, price, p in events:
+        what_, price_now = coin(pair), c[-1][4]
+        for name, rule, first in robots(pair):
+            pos, events = replay(c, rule, first)
+            for i, kind, at, p in events:
                 if kind != "CUMPĂRĂ" and p[2] + H4 >= START:
-                    score[name] += size(p) * result(p[0], price)
+                    score[name] += size(p) * result(p[0], at)
                 closed_at = c[i][0] + H4
                 if closed_at <= since:
                     continue
                 late = f" (acum {round((now - closed_at) / 3600_000)} ore)" if now - closed_at >= H4 else ""
                 if kind == "CUMPĂRĂ":
-                    signals.append(f"🟢 Robotul {name} A CUMPĂRAT {coin} la {num(price)} €{late}\n"
-                                   f"   A pus {num(size(p))} € de joacă. Vinde dacă scade la {num(p[1])} € (stop).")
+                    signals.append(f"🟢 Robotul {name} A CUMPĂRAT {what_} la {price(pair, at)}{late}\n"
+                                   f"   A pus {money(name, size(p))} de joacă. Vinde dacă scade la {price(pair, p[1])} (stop).")
                 else:
                     what = f"🔴 Robotul {name} A VÂNDUT" if kind == "VINDE" else f"🛑 Robotul {name} A VÂNDUT LA STOP"
-                    signals.append(f"{what} {coin} la {num(price)} €{late}\n"
-                                   f"   Rezultat: {100 * result(p[0], price):+.1f}%.")
+                    signals.append(f"{what} {what_} la {price(pair, at)}{late}\n"
+                                   f"   Rezultat: {100 * result(p[0], at):+.1f}%.")
             if pos:
                 if pos[2] + H4 >= START:
                     score[name] += size(pos) * result(pos[0], price_now)
-                state.append(f"• {name}: are {coin}, cumpărat la {num(pos[0])} €, acum "
-                             f"{100 * result(pos[0], price_now):+.1f}%. Vinde dacă scade la {num(pos[1])} €.")
+                state.append(f"• {name}: are {what_}, cumpărat la {price(pair, pos[0])}, acum "
+                             f"{100 * result(pos[0], price_now):+.1f}%. Vinde dacă scade la {price(pair, pos[1])}.")
             else:
-                state.append(f"• {name}: nu are {coin}, așteaptă.")
+                state.append(f"• {name}: nu are {what_}, așteaptă.")
     if not (signals or status):
         return ""
     when = datetime.fromtimestamp(last / 1000, ZoneInfo("Europe/Bucharest"))
     lines = [f"🤖 Roboții tăi, {when:%d.%m, ora %H:%M}", *signals]
     if status:
         lines += ["", "Ce are acum:", *state, "",
-                  "Prețuri: " + ", ".join(f"{p.split('-')[0]} {num(c[-1][4])} €" for p, c in data.items()),
-                  f"💰 Banii de joacă (fiecare a început cu {num(CAPITAL)} €):",
-                  *[f"   {n}: {num(v)} €" for n, v in score.items()]]
+                  "Prețuri: " + ", ".join(f"{coin(p)} {price(p, c[-1][4])}" for p, c in data.items()),
+                  f"💰 Banii de joacă (fiecare a început cu {num(CAPITAL)}):",
+                  *[f"   {n}: {money(n, v)}" for n, v in score.items()]]
     lines.append("Tu nu trebuie să faci nimic. Bani de joacă; regulile au picat la test.")
     return "\n".join(lines)
 
@@ -198,6 +224,14 @@ def main():
         age = datetime.now(timezone.utc).timestamp() * 1000 - (c[-1][0] + H4)
         if len(c) < 500 or age > H4:
             sys.exit(f"Date incomplete sau vechi pentru {p}")
+    for p in FX:   # forex-ul nu trebuie să oprească mesajele crypto
+        try:
+            c = fx_candles(p, datetime.now(timezone.utc).timestamp() * 1000)
+            if len(c) < 600:
+                raise ValueError("date incomplete")
+            data[p] = c
+        except Exception as e:
+            print(f"Forex {p} sărit ({type(e).__name__}).")
     since = os.environ.get("SINCE")
     since = since and datetime.fromisoformat(since.replace("Z", "+00:00")).timestamp() * 1000 - 120_000
     now = datetime.now(timezone.utc).timestamp() * 1000

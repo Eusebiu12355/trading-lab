@@ -37,7 +37,7 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 
 ## Cod
 - `user_data/strategies/`: `risk.py` (limite), `lab_base.py` (bază comună), 3 strategii.
-- `lab/semnale.py` + `.github/workflows/semnale.yml`: 3 roboți de joacă (Trend, Spargere, Elan) pe Telegram, rulează de pe `main` din oră în oră (GitHub poate întârzia). Test: `tests/test_semnale.py`.
+- `lab/semnale.py` + `.github/workflows/semnale.yml`: 4 roboți de joacă (Trend, Spargere, Elan, Forex) pe Telegram, rulează de pe `main` din oră în oră (GitHub poate întârzia). Test: `tests/test_semnale.py`.
 - `app/panou.html`: panou doar de privit, pentru robot (fără cumpărare manuală); logica repetă `lab/semnale.py`, deci se schimbă în ambele. Copie pentru telefon: `index.html` în repository-ul `Eusebiu12355/trading-panou` (de actualizat la fiecare schimbare).
 - Teste: `python3 -m unittest tests/test_risk.py`. Backtest: `lab/backtest.sh` (în cloud `CLOUD=1`, circa 6 min), apoi `lab/raport.sh`.
 

@@ -41,6 +41,12 @@ class TestSemnale(unittest.TestCase):
         self.assertEqual(events[-1][1], "CUMPĂRĂ")
         self.assertTrue(100 < pos[1] < 108)          # 1,5 x ATR sub prețul de cumpărare
 
+    def test_forex_robot_is_separate_and_in_dollars(self):
+        c = [(t, o / 100, h / 100, l / 100, x / 100, v) for t, o, h, l, x, v in series(110.0)]
+        text = s.report({"EURUSD": c}, True)
+        self.assertIn("Forex A CUMPĂRAT EUR/USD la 1.1000 $", text)
+        self.assertNotIn("Elan", text)
+
     def test_quiet_means_no_message(self):
         c = series(100.0)
         last = c[-1][0] + s.H4
