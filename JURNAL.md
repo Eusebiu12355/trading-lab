@@ -149,3 +149,11 @@ Cerută de utilizator. Numai calcul pe tranzacții deja simulate; regula "fără
 ## 2026-12-28 - Clasament pe ritmuri (informativ, cerut de utilizator)
 - Toate cele 3 reguli pe 15m, 1h, 4h, și pe 2026 H1: toate cele 9 sunt pe minus (-1% până la -39%). Detalii: rapoarte/clasament-2026h1.txt.
 - Cu cât ritmul e mai des, cu atât pierderea e mai mare. Testul final rămâne neatins.
+
+## 2026-12-28 - Etapa 3e: revenire Fibonacci pe 4h
+Cerută de utilizator. Stabilit ÎNAINTE de rulare:
+- Regula (user_data/strategies/FibRevenire.py): maxim și minim pe ultimele 48 de lumânări, minimul înaintea maximului. Intrare: coborârea din ultimele 6 lumânări a ajuns între 38,2% și 61,8% din urcare, apoi închidere peste maximul lumânării anterioare. Ieșire: închidere la vechiul maxim sau sub 78,6%. Stop-ul obișnuit de 1-3% rămâne.
+- Aceleași limite, costuri și perioadă de construire ca la 3c. O singură încercare, fără ajustări.
+- Trece, la 0,25% pe parte: profit peste 0 pe EUR și pe USDT, scădere sub 15% pe fiecare, cel puțin 100 de tranzacții pe EUR+USDT.
+- Dacă pică: respinsă. Dacă trece: doar candidată; validarea 2026 H1 se face separat.
+- Limite știute: a patra rundă pe aceeași perioadă (risc de noroc); stop-ul de 1-3% va ieși probabil înaintea nivelului de 78,6%.
