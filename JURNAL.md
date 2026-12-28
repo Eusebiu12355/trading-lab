@@ -157,3 +157,5 @@ Cerută de utilizator. Stabilit ÎNAINTE de rulare:
 - Trece, la 0,25% pe parte: profit peste 0 pe EUR și pe USDT, scădere sub 15% pe fiecare, cel puțin 100 de tranzacții pe EUR+USDT.
 - Dacă pică: respinsă. Dacă trece: doar candidată; validarea 2026 H1 se face separat.
 - Limite știute: a patra rundă pe aceeași perioadă (risc de noroc); stop-ul de 1-3% va ieși probabil înaintea nivelului de 78,6%.
+
+Rezultat: RESPINSĂ. EUR -2,4% (scădere 5,2%), USDT -14,8% (17,7%), 260 de tranzacții. Fără costuri: +4,2% și +1,5%, deci avantajul nu acoperă comisioanele. Nu se rulează validarea. Detalii: rapoarte/etapa3e-fibonacci.txt.

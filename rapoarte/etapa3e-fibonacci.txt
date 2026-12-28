@@ -1,0 +1,20 @@
+  strategie tf  set  cost  nr profit scadere castig%   pf stop%
+FibRevenire 4h  eur  baza  68   -2.4     5.2    47.1 0.88  44.1
+FibRevenire 4h  eur dublu  68   -3.6     5.7    47.1 0.82  44.1
+FibRevenire 4h  eur  fara  68    4.2     2.8    47.1 1.25  44.1
+FibRevenire 4h usdt  baza 192  -14.8    17.7    38.5 0.76  57.3
+FibRevenire 4h usdt dublu 192  -17.7    20.2    38.5 0.72  57.3
+FibRevenire 4h usdt  fara 192    1.5     7.2    38.5 1.03  57.3
+
+Verificarea limitelor (cost de bază):
+             rulare  max_deschise poz_max  intrari_peste_limita_zi    pauza10   oprire15 cea_mai_rea
+ FibRevenire 4h eur             2    24.7                        0          -          -        -3.5
+FibRevenire 4h usdt             2    24.7                        0 2022-10-20 2023-08-09        -3.5
+
+Repere (cost 0,25% la cumpărare):
+  eur Cumpără și ține (100%)   profit   +21.8%  scădere max  49.7%   (din 2024-10-06)
+  eur Cumpără și ține (50%)    profit   +10.9%  scădere max  31.7%   (din 2024-10-06)
+  eur DCA lunar                profit    -5.5%  scădere max  36.3%   (din 2024-10-06)
+  usdt Cumpără și ține (100%)   profit   +56.9%  scădere max  79.0%   (din 2021-03-08)
+  usdt Cumpără și ține (50%)    profit   +28.4%  scădere max  53.3%   (din 2021-03-08)
+  usdt DCA lunar                profit   +74.1%  scădere max  36.7%   (din 2021-03-08)
