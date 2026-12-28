@@ -21,6 +21,9 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "user_data" / "strategies"))
 import risk  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agent  # noqa: E402
+
 PAIRS = ("BTC-EUR", "ETH-EUR")
 FX = ("EURUSD", "GBPUSD")
 H4 = 4 * 3600 * 1000
@@ -157,7 +160,35 @@ def result(entry, price):
     return price * (1 - FEE) / (entry * (1 + FEE)) - 1
 
 
-def report(data, status, since=None, now=None):
+def agent_part(data, decisions, since, price_of):
+    """Agentul AI: (semnale noi, starea, banii)."""
+    signals, state, total = [], [], CAPITAL
+    words = {"buy": "🟢 cumpără", "sell": "🔴 vinde", "hold": "⏸ așteaptă"}
+    for pair, c in data.items():
+        mine = [d for d in decisions if d["pair"] == pair]
+        if pair in FX:
+            continue
+        pos, closed, profit = agent.replay(mine, c)
+        total += profit
+        for d in mine:
+            if d["ts"] > since:
+                signals.append(f"🧠 Agentul AI {words[d['action']]} {coin(pair)} (la {price(pair, d['price'])})\n"
+                               f"   De ce: {d['why']}")
+        for ts, kind, at, p in closed:
+            if ts > since and kind == "STOP":
+                signals.append(f"🛑 Agentul AI A VÂNDUT LA STOP {coin(pair)} la {price(pair, at)}\n"
+                               f"   Rezultat: {100 * result(p['price'], at):+.1f}%.")
+        if pos:
+            now_ = price_of[pair]
+            total += risk.position_size(CAPITAL, 1 - pos["stop"] / pos["price"]) * result(pos["price"], now_)
+            state.append(f"• Agent AI: are {coin(pair)}, cumpărat la {price(pair, pos['price'])}, acum "
+                         f"{100 * result(pos['price'], now_):+.1f}%. Vinde dacă scade la {price(pair, pos['stop'])}.")
+        else:
+            state.append(f"• Agent AI: nu are {coin(pair)}, așteaptă.")
+    return signals, state, total
+
+
+def report(data, status, since=None, now=None, decisions=()):
     """Textul mesajului sau "" dacă nu e nimic de spus."""
     last = max(c[-1][0] for c in data.values()) + H4      # închiderea ultimei lumânări
     now = now or last
@@ -189,6 +220,11 @@ def report(data, status, since=None, now=None):
                              f"{100 * result(pos[0], price_now):+.1f}%. Vinde dacă scade la {price(pair, pos[1])}.")
             else:
                 state.append(f"• {name}: nu are {what_}, așteaptă.")
+    if decisions:
+        new, mine, total = agent_part(data, decisions, since, {p: c[-1][4] for p, c in data.items()})
+        signals += new
+        state += mine
+        score["Agent AI"] = total
     if not (signals or status):
         return ""
     when = datetime.fromtimestamp(last / 1000, ZoneInfo("Europe/Bucharest"))
@@ -235,7 +271,12 @@ def main():
     since = os.environ.get("SINCE")
     since = since and datetime.fromisoformat(since.replace("Z", "+00:00")).timestamp() * 1000 - 120_000
     now = datetime.now(timezone.utc).timestamp() * 1000
-    text = report(data, "--status" in sys.argv, since, now)
+    try:   # fișierul agentului nu trebuie să oprească mesajele roboților
+        decisions = json.loads(Path(os.environ.get("AGENT_FILE") or agent.FILE).read_text())
+        text = report(data, "--status" in sys.argv, since, now, decisions)
+    except Exception as e:
+        print(f"Agent AI sărit ({type(e).__name__}).")
+        text = report(data, "--status" in sys.argv, since, now)
     if text:
         send(text)
     else:

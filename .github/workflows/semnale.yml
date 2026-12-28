@@ -17,6 +17,11 @@ jobs:
         run: echo "SINCE=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/semnale.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].run_started_at // ""' || true)" >> "$GITHUB_ENV"
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Deciziile agentului AI
+        run: |
+          if git fetch --depth 1 origin claude/focused-knuth-okrnpi && git show FETCH_HEAD:agent/decizii.json > "$RUNNER_TEMP/decizii.json"; then
+            echo "AGENT_FILE=$RUNNER_TEMP/decizii.json" >> "$GITHUB_ENV"
+          fi
       - run: python3 lab/semnale.py ${{ github.event_name == 'workflow_dispatch' && '--status' || '' }}
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}

@@ -194,3 +194,4 @@ Rezultat: NU TRECE. 2021-2025: +165,8%, scădere 17,1% (cerut sub 15%), 165 de t
 Stabilit ÎNAINTE de rulare (rapoarte/criterii_aur.md, lab/test_aur.py): XAUT-USDT 2023-2026, spargerea rezistenței (A) și aceeași regulă plus o regresie refăcută lunar din semnalele ei trecute (B), 15m și 4h.
 Rezultat: B RESPINS pe ambele. 15m, cost 0,25%: A -94,5% (2220 tranzacții), B nu ia niciun semnal. 4h: A -1,1% (96), B -0,6% (13). La cost 0,10%, 4h: A +6,2%, B +2,5%; 15m: A -70,7%. Cumpără-și-ține aur: +95% / +74%.
 Fără taxe (verificare în plus): 15m -17,1%, 4h +9,9%. Învățarea nu creează câștig; aici doar ia mai puține semnale. Nu s-a testat aur la broker (costuri și levier diferite). Detalii: rapoarte/test_aur.md.
+- 2026-12-28: al cincilea jucător, agentul AI (Claude hotărăște o dată pe zi, BTC și ETH în EUR, bani de joacă, lab/agent.py). Cerut de utilizator. Experiment înainte, nu strategie aprobată; în 3 luni deciziile vor fi puține, deci un plus poate fi noroc.

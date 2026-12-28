@@ -36,6 +36,18 @@ class TestSemnale(unittest.TestCase):
         self.assertNotIn(": 10.000 €", score)
         self.assertIn("Elan: ", text)
 
+    def test_agent_buy_then_stop(self):
+        c = series(100.0)
+        d = {"ts": c[-3][0], "pair": "BTC-EUR", "action": "buy", "price": 100.0, "stop": 97.0, "why": "test"}
+        c[-1] = (c[-1][0], 100.0, 100.0, 90.0, 95.0, 1.0)
+        pos, closed, profit = s.agent.replay([d], c)
+        self.assertIsNone(pos)
+        self.assertEqual(closed[0][1:3], ("STOP", 97.0))
+        self.assertLess(profit, 0)
+        text = s.report({"BTC-EUR": c}, True, since=d["ts"] - s.H4, decisions=[d])
+        self.assertIn("Agentul AI", text)
+        self.assertIn("Agent AI: ", text)
+
     def test_elan_buys_big_candle_with_atr_stop(self):
         pos, events = s.replay(series(110.0), s.elan)
         self.assertEqual(events[-1][1], "CUMPĂRĂ")
