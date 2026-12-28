@@ -15,6 +15,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "user_data" / "strategies"))
 import risk  # noqa: E402
@@ -129,30 +130,31 @@ def report(data, status, since=None, now=None):
                 closed_at = c[i][0] + H4
                 if closed_at <= since:
                     continue
-                late = f" (acum {round((now - closed_at) / 3600_000)}h)" if now - closed_at >= H4 else ""
+                late = f" (acum {round((now - closed_at) / 3600_000)} ore)" if now - closed_at >= H4 else ""
                 if kind == "CUMPĂRĂ":
-                    signals.append(f"🟢 CUMPĂRĂ {coin} ({name}){late}\n   preț circa {num(price)} €, "
-                                   f"suma {num(size(p))} € din {num(CAPITAL)}, stop {num(p[1])} €")
+                    signals.append(f"🟢 Robotul A CUMPĂRAT {coin} la {num(price)} €{late}\n"
+                                   f"   A pus {num(size(p))} € de joacă. Vinde dacă scade la {num(p[1])} € (stop). "
+                                   f"[regula {name}]")
                 else:
-                    icon = "🔴 VINDE" if kind == "VINDE" else "🛑 STOP"
-                    signals.append(f"{icon} {coin} ({name}){late}\n   preț circa {num(price)} €, "
-                                   f"rezultat {100 * result(p[0], price):+.1f}%")
+                    what = "🔴 Robotul A VÂNDUT" if kind == "VINDE" else "🛑 Robotul A VÂNDUT LA STOP"
+                    signals.append(f"{what} {coin} la {num(price)} €{late}\n"
+                                   f"   Rezultat: {100 * result(p[0], price):+.1f}%. [regula {name}]")
             if pos:
                 if pos[2] + H4 >= START:
                     score += size(pos) * result(pos[0], price_now)
-                state.append(f"• {coin} {name}: în piață de la {num(pos[0])}, stop {num(pos[1])}, "
-                             f"acum {100 * result(pos[0], price_now):+.1f}%")
+                state.append(f"• {coin} (regula {name}): cumpărat la {num(pos[0])} €, acum "
+                             f"{100 * result(pos[0], price_now):+.1f}%. Vinde dacă scade la {num(pos[1])} €.")
             else:
-                state.append(f"• {coin} {name}: pe dinafară")
+                state.append(f"• {coin} (regula {name}): nu are nimic, așteaptă.")
     if not (signals or status):
         return ""
-    when = datetime.fromtimestamp(last / 1000, timezone.utc)
-    lines = [f"Semnale de joacă, {when:%d.%m %H:%M} UTC", *signals]
+    when = datetime.fromtimestamp(last / 1000, ZoneInfo("Europe/Bucharest"))
+    lines = [f"🤖 Robotul tău, {when:%d.%m, ora %H:%M}", *signals]
     if status:
-        lines += ["", "Starea acum:", *state,
+        lines += ["", "Ce are acum:", *state, "",
                   "Prețuri: " + ", ".join(f"{p.split('-')[0]} {num(c[-1][4])} €" for p, c in data.items()),
-                  f"🤖 Scorul robotului: {num(score)} € (din {num(CAPITAL)})"]
-    lines.append("Doar bani virtuali. Regulile au picat la validare.")
+                  f"💰 Banii de joacă ai robotului: {num(score)} € (a început cu {num(CAPITAL)} €)"]
+    lines.append("Tu nu trebuie să faci nimic. Bani de joacă; regulile au picat la test.")
     return "\n".join(lines)
 
 

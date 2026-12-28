@@ -144,3 +144,4 @@ Cerută de utilizator. Numai calcul pe tranzacții deja simulate; regula "fără
 - Panou: sincronizare prin Telegram CloudStorage când e deschis din bot (testat cu Telegram simulat, nu pe dispozitive reale).
 - Panoul e public: https://eusebiu12355.github.io/trading-panou/ (repo trading-panou); buton "Panou" adăugat în botul Telegram. Sincronizarea pe dispozitive reale: neverificată.
 - Panou: fila cu graficul TradingView (widget oficial, doar de privit). Testat cu widget înlocuit; cel real îl vede utilizatorul.
+- Cerut de utilizator: scos contul manual, sincronizarea și TradingView; panoul arată doar robotul. Mesajele Telegram rescrise în vorbe simple.
