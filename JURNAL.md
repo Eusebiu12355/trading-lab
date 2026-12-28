@@ -159,3 +159,11 @@ Cerută de utilizator. Stabilit ÎNAINTE de rulare:
 - Limite știute: a patra rundă pe aceeași perioadă (risc de noroc); stop-ul de 1-3% va ieși probabil înaintea nivelului de 78,6%.
 
 Rezultat: RESPINSĂ. EUR -2,4% (scădere 5,2%), USDT -14,8% (17,7%), 260 de tranzacții. Fără costuri: +4,2% și +1,5%, deci avantajul nu acoperă comisioanele. Nu se rulează validarea. Detalii: rapoarte/etapa3e-fibonacci.txt.
+
+## 2026-12-28 - Etapa 3f: cele mai puternice monede (idee nouă 2)
+Cerută de utilizator. Stabilit ÎNAINTE de descărcare și rulare:
+- Regula (lab/test_momentum.py): 10 monede (BTC ETH SOL XRP ADA DOGE LTC LINK DOT AVAX). În prima zi a lunii, clasament după creșterea din ultimele 90 de zile închise; se țin primele 3, numai dacă au crescut. Execuție la deschiderea zilei.
+- Numai pentru acest test, simulat: 10% din capital pe monedă (30% în total), stop de urgență 20% (în loc de risc 0,5% și stop 1-3%, maximum 2 poziții).
+- Date: zilnice OKX, perechi USDT, 2021-2025. 2026 nu se descarcă.
+- Trece, la 0,25% pe parte: profit peste 0, scădere maximă zilnică sub 15%, și profit peste reperul "cumpără și ține 30% din aceleași monede". O singură rulare, fără reglaje.
+- Limite: monedele sunt alese azi dintre cele care au supraviețuit (rezultatul iese prea frumos); USDT, nu euro.
