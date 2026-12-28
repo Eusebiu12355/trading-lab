@@ -1,10 +1,10 @@
 """Semnale pentru joacă (bani virtuali), trimise pe Telegram. Nu cumpără și nu vinde nimic.
 
-Aceleași reguli ca TrendEMA și BreakoutDonchian pe 4h (ambele RESPINSE la validarea 2026 H1).
+Trei roboți pe 4h, fiecare cu banii lui: Trend, Spargere și Elan. Toate trei regulile au PICAT la test.
 Fără fișiere de stare: poziția se reface de fiecare dată din ultimele lumânări.
 Folosire: python3 lab/semnale.py [--status]
 SINCE (ora ultimei rulări reușite, ISO) recuperează semnalele ratate din ultimele 24 de ore.
-Scorul robotului: 10.000 virtuali de la START, comision și slippage 0,25% pe parte.
+Scorul fiecărui robot: 10.000 virtuali de la START, comision și slippage 0,25% pe parte.
 Scorul rămâne corect circa 4 luni de la START (cât istoric se încarcă).
 """
 
@@ -80,12 +80,29 @@ def breakout(c):
     return entry, exit_
 
 
+def elan(c):
+    """Cumpără la o lumânare mare în sus care sparge maximul; stop 1,5 x ATR (lab/test_video.py)."""
+    a, avg = atr(c), ema([x[4] for x in c], 200)
+    entry, exit_ = [False] * len(c), [False] * len(c)
+    for i in range(200, len(c)):
+        _, _, high, low, close, _ = c[i]
+        size_ = high - low
+        if size_ > 0 and size_ >= 2 * a[i - 1]:                      # ATR dinaintea lumânării
+            entry[i] = (close >= high - size_ / 4 and close > avg[i]
+                        and close > max(x[2] for x in c[i - 20:i]))
+            exit_[i] = close <= low + size_ / 4 and close < min(x[3] for x in c[i - 20:i])
+    return entry, exit_, [x[4] - 1.5 * v for x, v in zip(c, a)]
+
+
+ROBOTS = (("Trend", trend), ("Spargere", breakout), ("Elan", elan))
+
+
 def replay(c, rule, start=400):
     """Întoarce (poziția sau None, evenimentele). Poziție = (preț, stop, ts).
 
     Eveniment = (index, tip, preț, poziția la care se referă).
     """
-    entry, exit_ = rule(c)
+    entry, exit_, *stops = rule(c)
     a, pos, events = atr(c), None, []
     for i in range(start, len(c)):
         ts, _, _, low, close, volume = c[i]
@@ -96,7 +113,8 @@ def replay(c, rule, start=400):
             events.append((i, "VINDE", close, pos))
             pos = None
         elif not pos and entry[i] and volume > 0:
-            pos = (close, close * (1 - risk.stop_distance(a[i], close)), ts)
+            stop = stops[0][i] if stops else close * (1 - risk.stop_distance(a[i], close))
+            pos = (close, stop, ts)
             events.append((i, "CUMPĂRĂ", close, pos))
     return pos, events
 
@@ -119,41 +137,41 @@ def report(data, status, since=None, now=None):
     now = now or last
     since = max(since, now - DAY) if since else last - H4
     status = status or (since - 8 * 3600_000) // DAY < (last - 8 * 3600_000) // DAY  # zilnic, 08:00 UTC
-    signals, state, score = [], [], CAPITAL
+    signals, state, score = [], [], {name: CAPITAL for name, _ in ROBOTS}
     for pair, c in data.items():
         coin, price_now = pair.split("-")[0], c[-1][4]
-        for name, rule in (("Trend", trend), ("Spargere", breakout)):
+        for name, rule in ROBOTS:
             pos, events = replay(c, rule)
             for i, kind, price, p in events:
                 if kind != "CUMPĂRĂ" and p[2] + H4 >= START:
-                    score += size(p) * result(p[0], price)
+                    score[name] += size(p) * result(p[0], price)
                 closed_at = c[i][0] + H4
                 if closed_at <= since:
                     continue
                 late = f" (acum {round((now - closed_at) / 3600_000)} ore)" if now - closed_at >= H4 else ""
                 if kind == "CUMPĂRĂ":
-                    signals.append(f"🟢 Robotul A CUMPĂRAT {coin} la {num(price)} €{late}\n"
-                                   f"   A pus {num(size(p))} € de joacă. Vinde dacă scade la {num(p[1])} € (stop). "
-                                   f"[regula {name}]")
+                    signals.append(f"🟢 Robotul {name} A CUMPĂRAT {coin} la {num(price)} €{late}\n"
+                                   f"   A pus {num(size(p))} € de joacă. Vinde dacă scade la {num(p[1])} € (stop).")
                 else:
-                    what = "🔴 Robotul A VÂNDUT" if kind == "VINDE" else "🛑 Robotul A VÂNDUT LA STOP"
+                    what = f"🔴 Robotul {name} A VÂNDUT" if kind == "VINDE" else f"🛑 Robotul {name} A VÂNDUT LA STOP"
                     signals.append(f"{what} {coin} la {num(price)} €{late}\n"
-                                   f"   Rezultat: {100 * result(p[0], price):+.1f}%. [regula {name}]")
+                                   f"   Rezultat: {100 * result(p[0], price):+.1f}%.")
             if pos:
                 if pos[2] + H4 >= START:
-                    score += size(pos) * result(pos[0], price_now)
-                state.append(f"• {coin} (regula {name}): cumpărat la {num(pos[0])} €, acum "
+                    score[name] += size(pos) * result(pos[0], price_now)
+                state.append(f"• {name}: are {coin}, cumpărat la {num(pos[0])} €, acum "
                              f"{100 * result(pos[0], price_now):+.1f}%. Vinde dacă scade la {num(pos[1])} €.")
             else:
-                state.append(f"• {coin} (regula {name}): nu are nimic, așteaptă.")
+                state.append(f"• {name}: nu are {coin}, așteaptă.")
     if not (signals or status):
         return ""
     when = datetime.fromtimestamp(last / 1000, ZoneInfo("Europe/Bucharest"))
-    lines = [f"🤖 Robotul tău, {when:%d.%m, ora %H:%M}", *signals]
+    lines = [f"🤖 Roboții tăi, {when:%d.%m, ora %H:%M}", *signals]
     if status:
         lines += ["", "Ce are acum:", *state, "",
                   "Prețuri: " + ", ".join(f"{p.split('-')[0]} {num(c[-1][4])} €" for p, c in data.items()),
-                  f"💰 Banii de joacă ai robotului: {num(score)} € (a început cu {num(CAPITAL)} €)"]
+                  f"💰 Banii de joacă (fiecare a început cu {num(CAPITAL)} €):",
+                  *[f"   {n}: {num(v)} €" for n, v in score.items()]]
     lines.append("Tu nu trebuie să faci nimic. Bani de joacă; regulile au picat la test.")
     return "\n".join(lines)
 

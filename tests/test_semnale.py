@@ -32,8 +32,14 @@ class TestSemnale(unittest.TestCase):
         c.append((c[-1][0] + s.H4, 110.0, 110.0, 90.0, 95.0, 1.0))
         text = s.report({"BTC-EUR": c}, True)
         self.assertIn("LA STOP BTC", text)
-        score = next(l for l in text.splitlines() if "Banii de joacă" in l)
+        score = next(l for l in text.splitlines() if l.strip().startswith("Trend: "))
         self.assertNotIn(": 10.000 €", score)
+        self.assertIn("Elan: ", text)
+
+    def test_elan_buys_big_candle_with_atr_stop(self):
+        pos, events = s.replay(series(110.0), s.elan)
+        self.assertEqual(events[-1][1], "CUMPĂRĂ")
+        self.assertTrue(100 < pos[1] < 108)          # 1,5 x ATR sub prețul de cumpărare
 
     def test_quiet_means_no_message(self):
         c = series(100.0)
