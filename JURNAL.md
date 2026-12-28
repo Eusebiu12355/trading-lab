@@ -167,3 +167,5 @@ Cerută de utilizator. Stabilit ÎNAINTE de descărcare și rulare:
 - Date: zilnice OKX, perechi USDT, 2021-2025. 2026 nu se descarcă.
 - Trece, la 0,25% pe parte: profit peste 0, scădere maximă zilnică sub 15%, și profit peste reperul "cumpără și ține 30% din aceleași monede". O singură rulare, fără reglaje.
 - Limite: monedele sunt alese azi dintre cele care au supraviețuit (rezultatul iese prea frumos); USDT, nu euro.
+
+Rezultat: NU TRECE, respinsă. +180,8% în 2021-2025, scădere maximă 53,5% (cerut sub 15%), reper +361,4% (scădere 82,6%), 73 de tranzacții. Pe ani: 2021 +127%, 2022 -24%, 2023 +55%, 2024 +16%, 2025 -10%. 2026 neatins. Detalii: rapoarte/etapa3f-momentum.txt.

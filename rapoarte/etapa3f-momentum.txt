@@ -1,0 +1,19 @@
+BTC   date: 2019-12-24 - 2025-12-31 (2200 zile)
+ETH   date: 2019-12-24 - 2025-12-31 (2200 zile)
+SOL   date: 2020-10-01 - 2025-12-31 (1918 zile)
+XRP   date: 2020-01-01 - 2025-12-31 (2192 zile)
+ADA   date: 2020-01-01 - 2025-12-31 (2192 zile)
+DOGE  date: 2019-12-24 - 2025-12-31 (2200 zile)
+LTC   date: 2020-01-02 - 2025-12-31 (2191 zile)
+LINK  date: 2020-01-01 - 2025-12-31 (2192 zile)
+DOT   date: 2020-08-23 - 2025-12-31 (1957 zile)
+AVAX  date: 2020-09-23 - 2025-12-31 (1926 zile)
+Regula, cu comisioane: profit +180.8%, scădere max 53.5%, 73 tranzacții, 30 pe plus, final 2808
+Regula, fără comisioane: profit +192.2%, scădere max 53.5%, 73 tranzacții, 30 pe plus, final 2922
+Regula, comision dublu: profit +178.6%, scădere max 53.5%, 73 tranzacții, 29 pe plus, final 2786
+Reper cumpără și ține 30% (10 monede): profit +361.4%, scădere max 82.6%
+  2021: +126.7%
+  2022: -23.7%
+  2023: +55.0%
+  2024: +16.1%
+  2025: -9.8%
