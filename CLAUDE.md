@@ -39,8 +39,9 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - `user_data/strategies/`: `risk.py` (limite), `lab_base.py` (bază comună), 3 strategii.
 - `lab/semnale.py` + `.github/workflows/semnale.yml`: 4 roboți de joacă (Trend, Spargere, Elan, Forex) pe Telegram, rulează de pe `main` din oră în oră (GitHub poate întârzia). Test: `tests/test_semnale.py`.
 - `app/panou.html`: panou doar de privit, pentru robot (fără cumpărare manuală); logica repetă `lab/semnale.py`, deci se schimbă în ambele. Copie pentru telefon: `index.html` în repository-ul `Eusebiu12355/trading-panou` (de actualizat la fiecare schimbare).
-- `cloud/ceas/worker.js`: Cloudflare Worker `ceas-semnale` (cron la 3 minute după fiecare lumânare 4h, UTC) pornește workflow-ul în modul liniștit; secretul `GITHUB_TOKEN` stă doar în Cloudflare și expiră (de refăcut dacă mesajele întârzie din nou).
+- `cloud/ceas/worker.js`: Cloudflare Worker `ceas-semnale` (cron din oră în oră, minutul 3) pornește workflow-ul în modul liniștit; secretul `GITHUB_TOKEN` stă doar în Cloudflare și expiră (de refăcut dacă mesajele întârzie din nou).
 - `lab/agent.py`: al 5-lea jucător, agentul AI (o decizie pe zi în 3 pași din 2026-12-29: grafic (media 200 zile), știri de pe net, decizie; `agent/decizii.json` pe ramura `claude/focused-knuth-okrnpi`; workflow-ul de pe `main` o citește de acolo). Deciziile vechi nu se modifică niciodată. Nu apare în panou.
+- `lab/demo15.py`: robotul de 15 minute al utilizatorului, pornit 2026-12-29 pe bani de joacă (picat la test; pornit ca să vadă). Doar pe Telegram, nu în panou. Ceasul Cloudflare rulează din oră în oră pentru el.
 - Teste: `python3 -m unittest tests/test_risk.py`. Backtest: `lab/backtest.sh` (în cloud `CLOUD=1`, circa 6 min), apoi `lab/raport.sh`.
 
 ## Stare

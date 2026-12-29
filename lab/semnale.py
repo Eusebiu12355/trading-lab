@@ -23,6 +23,7 @@ import risk  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent  # noqa: E402
+import demo15  # noqa: E402
 
 PAIRS = ("BTC-EUR", "ETH-EUR")
 FX = ("EURUSD", "GBPUSD")
@@ -188,7 +189,27 @@ def agent_part(data, decisions, since, price_of):
     return signals, state, total
 
 
-def report(data, status, since=None, now=None, decisions=()):
+def demo_part(demo, since):
+    """Robotul de 15 minute: (operațiuni noi, starea, banii, cât ai avea dacă doar țineai)."""
+    signals, state, total, hold = [], [], 0.0, 0.0
+    for pair, c in demo.items():
+        money_, qty, bought, ops = demo15.replay(c, demo15.START)
+        total += money_ + qty * c[-1][4]
+        first = next((x[1] for x in c if x[0] >= demo15.START), c[-1][4])
+        hold += demo15.CAPITAL * c[-1][4] / first
+        for ts, kind, at, after, res in ops:
+            if ts <= since:
+                continue
+            when = datetime.fromtimestamp(ts / 1000, ZoneInfo("Europe/Bucharest"))
+            icon, verb = ("🟢", "A CUMPĂRAT") if kind == "CUMPĂRĂ" else ("🔴", "A VÂNDUT")
+            signals.append(f"{icon} Robotul 15min {verb} {coin(pair)} la {price(pair, at)} ({when:%H:%M})"
+                           + (f"\n   Rezultat: {100 * res:+.1f}%." if res is not None else ""))
+        state.append(f"• 15min: are {coin(pair)}, cumpărat la {price(pair, bought)}." if qty
+                     else f"• 15min: nu are {coin(pair)}, așteaptă.")
+    return signals, state, total, hold
+
+
+def report(data, status, since=None, now=None, decisions=(), demo=None):
     """Textul mesajului sau "" dacă nu e nimic de spus."""
     last = max(c[-1][0] for c in data.values()) + H4      # închiderea ultimei lumânări
     now = now or last
@@ -225,6 +246,12 @@ def report(data, status, since=None, now=None, decisions=()):
         signals += new
         state += mine
         score["Agent AI"] = total
+    extra = []
+    if demo:
+        new, mine, total, hold = demo_part(demo, since)
+        signals += new
+        state += mine
+        extra = [f"   15min (din 2.000): {num(total)} € | dacă doar țineai: {num(hold)} €"]
     if not (signals or status):
         return ""
     when = datetime.fromtimestamp(last / 1000, ZoneInfo("Europe/Bucharest"))
@@ -233,7 +260,7 @@ def report(data, status, since=None, now=None, decisions=()):
         lines += ["", "Ce are acum:", *state, "",
                   "Prețuri: " + ", ".join(f"{coin(p)} {price(p, c[-1][4])}" for p, c in data.items()),
                   f"💰 Banii de joacă (fiecare a început cu {num(CAPITAL)}):",
-                  *[f"   {n}: {money(n, v)}" for n, v in score.items()]]
+                  *[f"   {n}: {money(n, v)}" for n, v in score.items()], *extra]
     lines.append("Tu nu trebuie să faci nimic. Bani de joacă; regulile au picat la test.")
     return "\n".join(lines)
 
@@ -271,12 +298,21 @@ def main():
     since = os.environ.get("SINCE")
     since = since and datetime.fromisoformat(since.replace("Z", "+00:00")).timestamp() * 1000 - 120_000
     now = datetime.now(timezone.utc).timestamp() * 1000
+    demo = {}
+    try:   # robotul de 15 minute nu trebuie să oprească mesajele celorlalți
+        demo = {p: demo15.candles(get, p) for p in demo15.PAIRS}
+        if any(now - (c[-1][0] + demo15.M15) > H4 for c in demo.values()):
+            raise ValueError("date vechi")
+    except Exception as e:
+        demo = {}
+        print(f"Robot 15min sărit ({type(e).__name__}).")
+    status_ = "--status" in sys.argv
     try:   # fișierul agentului nu trebuie să oprească mesajele roboților
         decisions = json.loads(Path(os.environ.get("AGENT_FILE") or agent.FILE).read_text())
-        text = report(data, "--status" in sys.argv, since, now, decisions)
+        text = report(data, status_, since, now, decisions, demo)
     except Exception as e:
         print(f"Agent AI sărit ({type(e).__name__}).")
-        text = report(data, "--status" in sys.argv, since, now)
+        text = report(data, status_, since, now, demo=demo)
     if text:
         send(text)
     else:

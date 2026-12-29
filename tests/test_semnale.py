@@ -48,6 +48,16 @@ class TestSemnale(unittest.TestCase):
         self.assertIn("Agentul AI", text)
         self.assertIn("Agent AI: ", text)
 
+    def test_demo15_buys_then_sells_without_stop(self):
+        d = s.demo15
+        c = [(d.START + (i - 48) * d.M15, 100.0, 101.0, 99.0, 100.0) for i in range(48)]
+        c.append((d.START, 100.0, 102.0, 100.0, 102.0))
+        c.append((d.START + d.M15, 102.0, 102.0, 90.0, 90.0))
+        money, qty, _, ops = d.replay(c, d.START)
+        self.assertEqual([o[1] for o in ops], ["CUMPĂRĂ", "VINDE"])
+        self.assertLess(money, d.CAPITAL)
+        self.assertEqual(qty, 0)
+
     def test_elan_buys_big_candle_with_atr_stop(self):
         pos, events = s.replay(series(110.0), s.elan)
         self.assertEqual(events[-1][1], "CUMPĂRĂ")

@@ -1,5 +1,5 @@
-// Ceasul pentru Telegram: Cloudflare îl pornește după fiecare lumânare de 4h
-// (cron "3 0,4,8,12,16,20 * * *", UTC) și el pornește workflow-ul "Semnale de joaca".
+// Ceasul pentru Telegram: Cloudflare îl pornește din oră în oră
+// (cron "3 * * * *", UTC) și el pornește workflow-ul "Semnale de joaca".
 // GITHUB_TOKEN este un secret pus în Cloudflare: doar repository-ul trading-lab,
 // doar dreptul "Actions: read and write". Nu se scrie niciodată în cod.
 const URL_RUN = "https://api.github.com/repos/Eusebiu12355/trading-lab/actions/workflows/semnale.yml/dispatches";
