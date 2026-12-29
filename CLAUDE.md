@@ -46,5 +46,5 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 
 ## Stare
 Nicio strategie nu a trecut toate verificările; nicio strategie activă cu bani reali. Testat și respins și: Fibonacci, cele mai puternice monede, săptămânal cu sume mici, regula "Elan" din video, aur cu învățare, cele 3 tipare price action (detalii în JURNAL.md).
-Din 2026-12-28 rulează pe joacă 4 roboți (Trend, Spargere, Elan, Forex) și agentul AI (3 decizii pe zi, sarcina programată "Agentul AI: decizia zilnică", până la 2027-03-28). Urmărire înainte, fără schimbat regulile, circa 3 luni; scorul Forex e corect doar până spre sfârșitul lui martie 2027.
+Din 2026-12-28 rulează pe joacă 4 roboți (Trend, Spargere, Elan, Forex) și agentul AI (3 decizii pe zi, sarcina programată "Agentul AI: 3 decizii pe zi", id `trig_01EjLus8pSDYp4R1NyRgEMjd`, până la 2027-03-28; ca să o muți în altă conversație: copiază-i textul într-una nouă legată de acea conversație și dezactiveaz-o pe cea veche). Urmărire înainte, fără schimbat regulile, circa 3 luni; scorul Forex e corect doar până spre sfârșitul lui martie 2027.
 Testul final (EUR de la 2026-07-01) este neatins. Căutarea de reguli noi pe același trecut e oprită.
