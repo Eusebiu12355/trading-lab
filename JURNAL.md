@@ -200,3 +200,8 @@ Fără taxe (verificare în plus): 15m -17,1%, 4h +9,9%. Învățarea nu creeaz�
 Stabilit ÎNAINTE de rulare (rapoarte/criterii_tipare.md, lab/test_tipare.py): pauza din trend, spargere și retestare, păcăleala de sub podea; BTC și ETH în USDT, 1h, 2021 - iun 2026; țintă 2R.
 Rezultat: toate RESPINSE. La 0,25% pe parte, 2021-2025: -73,3% / -37,0% / -14,4%; 2026 H1 toate negative. Câștigate 31-36% (la țintă 2R pragul fără taxe e 33%). Fără taxe: cam zero (-0,06R, -0,02R, +0,10R); taxele iau 0,3-0,5R pe tranzacție. Traducerea în reguli e a noastră. Detalii: rapoarte/test_tipare.md.
 - 2026-12-28: agentul AI trece, de la decizia din 29.12, la 3 pași (video hyperbolic.ai, cerut de utilizator): grafic (peste media de 200 de zile care urcă, impuls pe 3 luni revenit aproape de zero), știri de pe net, decizie. Netestat pe istoric; urmărire înainte. Este schimbarea acestei săptămâni.
+
+## 2026-12-29 - robot_demo.py adus de utilizator (spargere 48/24, toți banii, fără stop)
+Test pe trecut, regula neschimbată (lab/test_demo15.py), BTC și ETH în USDT (OKX), 2024-01 - 2026-06, 1000 pe monedă, cost 0,12% ca în fișier.
+15m: BTC 1000 -> 234, ETH 1000 -> 317 (cumperi și ții: 1375 / 683); 1258 și 1196 operațiuni. La 0,25%: 45 / 67. RESPINS.
+1h: BTC 940, ETH 1120 (ții: 1299 / 666), scădere 43-52%; la 0,25%: 648 / 790. Nu e convingător. Neadăugat la roboți.
