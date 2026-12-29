@@ -30,3 +30,13 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Butonul din Telegram duce la panou
+        if: github.event_name == 'workflow_dispatch' && !inputs.quiet
+        run: >
+          curl -sS -o /dev/null -w "buton %{http_code}\n"
+          "https://api.telegram.org/bot$TELEGRAM_TOKEN/setChatMenuButton"
+          --data-urlencode "chat_id=$TELEGRAM_CHAT_ID"
+          --data-urlencode 'menu_button={"type":"web_app","text":"Roboți","web_app":{"url":"https://eusebiu12355.github.io/trading-panou/?v=5"}}'
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
