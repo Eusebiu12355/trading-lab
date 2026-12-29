@@ -206,3 +206,4 @@ Test pe trecut, regula neschimbată (lab/test_demo15.py), BTC și ETH în USDT (
 15m: BTC 1000 -> 234, ETH 1000 -> 317 (cumperi și ții: 1375 / 683); 1258 și 1196 operațiuni. La 0,25%: 45 / 67. RESPINS.
 1h: BTC 940, ETH 1120 (ții: 1299 / 666), scădere 43-52%; la 0,25%: 648 / 790. Nu e convingător. Neadăugat la roboți.
 - 2026-12-29: la cererea utilizatorului, agentul AI trece din 30.12 la 3 decizii pe zi pe graficul de 4 ore (fără condiția mediei de 200 de zile), ca să se miște mai des. Netestat; mai multe taxe; a doua schimbare în aceeași săptămână, peste regulă.
+- 2026-12-29: robotul "Rapid" (15m, RSI sub 30 cumpără, peste 55 / -2% / 24h vinde). PICAT: 2000 -> 208 cu taxă 0,12% (1073 fără taxă), doar ții 2059, 1,5 tranzacții pe zi (BTC/ETH-USDT 2024-01..2026-06). Pornit pe joacă la cererea utilizatorului, ca să vadă tranzacții. A doua/a treia schimbare în aceeași săptămână, peste regulă.

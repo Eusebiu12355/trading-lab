@@ -58,6 +58,13 @@ class TestSemnale(unittest.TestCase):
         self.assertLess(money, d.CAPITAL)
         self.assertEqual(qty, 0)
 
+    def test_rapid_buys_the_drop_and_sells_the_bounce(self):
+        r, d = s.rapid, s.demo15
+        closes = [100.0] * 48 + [99.0, 98.5, 98.0, 101.0]
+        c = [(r.START + (i - 48) * d.M15, x, x, x, x) for i, x in enumerate(closes)]
+        ops = r.replay(c, r.START)[3]
+        self.assertEqual([o[1] for o in ops], ["CUMPĂRĂ", "VINDE"])
+
     def test_elan_buys_big_candle_with_atr_stop(self):
         pos, events = s.replay(series(110.0), s.elan)
         self.assertEqual(events[-1][1], "CUMPĂRĂ")

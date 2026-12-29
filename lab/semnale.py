@@ -24,6 +24,7 @@ import risk  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent  # noqa: E402
 import demo15  # noqa: E402
+import rapid  # noqa: E402
 
 PAIRS = ("BTC-EUR", "ETH-EUR")
 FX = ("EURUSD", "GBPUSD")
@@ -189,23 +190,23 @@ def agent_part(data, decisions, since, price_of):
     return signals, state, total
 
 
-def demo_part(demo, since):
-    """Robotul de 15 minute: (operațiuni noi, starea, banii, cât ai avea dacă doar țineai)."""
+def demo_part(demo, since, bot=demo15, name="15min"):
+    """Robotul de 15 minute sau cel rapid: (operațiuni noi, starea, banii, cât ai avea dacă doar țineai)."""
     signals, state, total, hold = [], [], 0.0, 0.0
     for pair, c in demo.items():
-        money_, qty, bought, ops = demo15.replay(c, demo15.START)
+        money_, qty, bought, ops = bot.replay(c, bot.START)
         total += money_ + qty * c[-1][4]
-        first = next((x[1] for x in c if x[0] >= demo15.START), c[-1][4])
-        hold += demo15.CAPITAL * c[-1][4] / first
+        first = next((x[1] for x in c if x[0] >= bot.START), c[-1][4])
+        hold += bot.CAPITAL * c[-1][4] / first
         for ts, kind, at, after, res in ops:
             if ts <= since:
                 continue
             when = datetime.fromtimestamp(ts / 1000, ZoneInfo("Europe/Bucharest"))
             icon, verb = ("🟢", "A CUMPĂRAT") if kind == "CUMPĂRĂ" else ("🔴", "A VÂNDUT")
-            signals.append(f"{icon} Robotul 15min {verb} {coin(pair)} la {price(pair, at)} ({when:%H:%M})"
+            signals.append(f"{icon} Robotul {name} {verb} {coin(pair)} la {price(pair, at)} ({when:%H:%M})"
                            + (f"\n   Rezultat: {100 * res:+.1f}%." if res is not None else ""))
-        state.append(f"• 15min: are {coin(pair)}, cumpărat la {price(pair, bought)}." if qty
-                     else f"• 15min: nu are {coin(pair)}, așteaptă.")
+        state.append(f"• {name}: are {coin(pair)}, cumpărat la {price(pair, bought)}." if qty
+                     else f"• {name}: nu are {coin(pair)}, așteaptă.")
     return signals, state, total, hold
 
 
@@ -247,11 +248,12 @@ def report(data, status, since=None, now=None, decisions=(), demo=None):
         state += mine
         score["Agent AI"] = total
     extra = []
-    if demo:
-        new, mine, total, hold = demo_part(demo, since)
-        signals += new
-        state += mine
-        extra = [f"   15min (din 2.000): {num(total)} € | dacă doar țineai: {num(hold)} €"]
+    for bot, name in ((demo15, "15min"), (rapid, "Rapid")):
+        if demo:   # aceleași lumânări de 15 minute
+            new, mine, total, hold = demo_part(demo, since, bot, name)
+            signals += new
+            state += mine
+            extra.append(f"   {name} (din 2.000): {num(total)} € | dacă doar țineai: {num(hold)} €")
     if not (signals or status):
         return ""
     when = datetime.fromtimestamp(last / 1000, ZoneInfo("Europe/Bucharest"))
