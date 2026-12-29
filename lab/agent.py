@@ -1,4 +1,4 @@
-"""Al cincilea jucător: agentul AI (Claude), o decizie pe zi, BTC și ETH în EUR, bani de joacă.
+"""Al cincilea jucător: agentul AI (Claude), până la 3 decizii pe zi (din 2026-12-30), BTC și ETH în EUR, bani de joacă.
 
 Deciziile stau în agent/decizii.json; ora și prețul se pun automat, deci nu se pot alege după.
 Folosire: python3 lab/agent.py date
@@ -75,6 +75,8 @@ def main():
             print(f"  zilnic: media 200 = {ma:.0f} ({'urcă' if ma > ma_veche else 'coboară'} față de acum 20 de zile), "
                   f"prețul {'peste' if price[p] > ma else 'sub'} ea; schimbare pe 3 luni "
                   f"{100 * (price[p] / zile[-90] - 1):+.1f}%")
+            print(f"  4h: maxim 48 bare {max(x[2] for x in c[-48:]):.0f}, minim 24 bare {min(x[3] for x in c[-24:]):.0f}; "
+                  "ultimele 12 închideri:", " ".join(f"{x:.0f}" for x in close[-12:]))
             print("  închideri zilnice (14):", " ".join(f"{x:.0f}" for x in close[-79::6]))
             print("  poziția:", f"cumpărat la {pos['price']:.0f}, stop {pos['stop']:.0f}, "
                   f"acum {100 * result(pos['price'], price[p]):+.1f}%" if pos else "nimic")
@@ -85,8 +87,8 @@ def main():
     if len(sys.argv) != 6 or sys.argv[1] != "decide" or {sys.argv[2], sys.argv[4]} - {"buy", "sell", "hold"}:
         sys.exit(__doc__)
     now = int(time.time() * 1000)
-    if any(d["ts"] // 86_400_000 == now // 86_400_000 for d in decisions):
-        sys.exit("Decizia de azi e deja scrisă. Nu se schimbă.")
+    if any(now - d["ts"] < 3 * 3600 * 1000 for d in decisions):
+        sys.exit("Ultima decizie are sub 3 ore. Nu se schimbă.")
     for p, action, why in zip(PAIRS, sys.argv[2::2], sys.argv[3::2]):
         pos = replay([d for d in decisions if d["pair"] == p], data[p])[0]
         if (action == "buy" and pos) or (action == "sell" and not pos):
