@@ -12,6 +12,7 @@ Scorul rămâne corect circa 4 luni de la START (cât istoric se încarcă).
 import json
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -277,7 +278,15 @@ def send(text):
         if not chat:
             chat = get(api + "getUpdates")["result"][-1]["message"]["chat"]["id"]
             text += f"\n\nTELEGRAM_CHAT_ID = {chat} (pune-l ca secret în GitHub)"
-        get(api + "sendMessage", urllib.parse.urlencode({"chat_id": chat, "text": text}).encode())
+        body = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
+        for attempt in range(3):   # un sughiț de rețea nu trebuie să piardă mesajul
+            try:
+                get(api + "sendMessage", body)
+                break
+            except OSError:
+                if attempt == 2:
+                    raise
+                time.sleep(5)
     except Exception as e:
         sys.exit(f"Telegram: trimiterea a eșuat ({type(e).__name__}). Ai scris /start botului? Token corect?")
     print("Trimis.")
