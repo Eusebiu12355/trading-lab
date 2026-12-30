@@ -1,7 +1,7 @@
 """Semnale pentru joacă (bani virtuali), trimise pe Telegram. Nu cumpără și nu vinde nimic.
 
-Roboți pe 4h, fiecare cu banii lui: Trend, Spargere, Elan (BTC, ETH) și Forex (regula Trend pe
-EUR/USD și GBP/USD, prețuri Kraken). Regulile au PICAT la test; pe forex nu sunt testate deloc.
+Roboți pe 4h, fiecare cu banii lui: Trend, Spargere, Elan (BTC, ETH). Regulile au PICAT la test.
+Forex și Levier pe 15 minute sunt în fx15.py (netestați pe termen lung).
 Fără fișiere de stare: poziția se reface de fiecare dată din ultimele lumânări.
 Folosire: python3 lab/semnale.py [--status]
 SINCE (ora ultimei rulări reușite, ISO) recuperează semnalele ratate din ultimele 24 de ore.
@@ -25,7 +25,7 @@ import risk  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent  # noqa: E402
 import binar  # noqa: E402
-import levier  # noqa: E402
+import fx15  # noqa: E402
 import demo15  # noqa: E402
 import rapid  # noqa: E402
 
@@ -223,20 +223,23 @@ def binar_part(demo):
     return [f"• Binar: {rate}."], f"   Binar (din 2.000): {num(binar.CAPITAL + profit)} €"
 
 
-def levier_part(forex, since):
-    """Forex cu levier: (mișcări noi, starea, linia de scor)."""
-    new, state, total = [], [], 0.0
-    for pair, (c, price_now) in forex.items():
-        money_, side, entry, moves = levier.replay(c, price_now)
-        total += money_
-        for ts, to, at in moves:
-            if ts > since:
-                what = {1: "🟢 pariază pe urcare", -1: "🔴 pariază pe coborâre", 0: "⚪ închide"}[to]
-                new.append(f"{what}: Levier x{levier.LEV} {coin(pair)} la {price(pair, at)}")
-        way = {1: "pe urcare", -1: "pe coborâre"}.get(side)
-        state.append(f"• Levier: {coin(pair)} {way}, de la {price(pair, entry)}." if side
-                     else f"• Levier: {coin(pair)}, fără poziție.")
-    return new, state, f"   Levier x{levier.LEV} (din 10.000): {num(total)} $"
+def fx_part(forex, since):
+    """Forex și Levier pe 15m: (rezumatul tranzacțiilor noi, starea, liniile de scor)."""
+    new, state, lines = [], [], []
+    for name, (lev, capital) in fx15.BOTS.items():
+        total, done = 0.0, []
+        for pair, c in forex.items():
+            money_, side, entry, trades = fx15.replay(c, lev, capital[pair])
+            total += money_
+            done += [t for t in trades if t[0] > since]
+            way = {1: "pe urcare", -1: "pe coborâre"}.get(side)
+            state.append(f"• {name}: {coin(pair)} {way}, de la {price(pair, entry)}." if side
+                         else f"• {name}: {coin(pair)}, fără poziție.")
+        if done:
+            won = sum(t[3] > 0 for t in done)
+            new.append(f"💱 {name}: {len(done)} tranzacții noi ({won} cu plus), {sum(t[3] for t in done):+.2f} $")
+        lines.append(f"   {name} (din 10.000): {num(total)} $")
+    return new, state, lines
 
 
 def report(data, status, since=None, now=None, decisions=(), demo=None, forex=None):
@@ -288,10 +291,10 @@ def report(data, status, since=None, now=None, decisions=(), demo=None, forex=No
         state += mine
         extra.append(line)
     if forex:
-        new, mine, line = levier_part(forex, since)
+        new, mine, lines = fx_part(forex, since)
         signals += new
         state += mine
-        extra.append(line)
+        extra += lines
     if not (signals or status):
         return ""
     when = datetime.fromtimestamp(last / 1000, ZoneInfo("Europe/Bucharest"))
@@ -335,14 +338,6 @@ def main():
         age = datetime.now(timezone.utc).timestamp() * 1000 - (c[-1][0] + H4)
         if len(c) < 500 or age > H4:
             sys.exit(f"Date incomplete sau vechi pentru {p}")
-    for p in FX:   # forex-ul nu trebuie să oprească mesajele crypto
-        try:
-            c = fx_candles(p, datetime.now(timezone.utc).timestamp() * 1000)
-            if len(c) < 600:
-                raise ValueError("date incomplete")
-            data[p] = c
-        except Exception as e:
-            print(f"Forex {p} sărit ({type(e).__name__}).")
     since = os.environ.get("SINCE")
     since = since and datetime.fromisoformat(since.replace("Z", "+00:00")).timestamp() * 1000 - 120_000
     now = datetime.now(timezone.utc).timestamp() * 1000
@@ -356,10 +351,11 @@ def main():
         print(f"Robot 15min sărit ({type(e).__name__}).")
     forex = {}
     try:   # robotul cu levier nu trebuie să oprească mesajele celorlalți
-        forex = {p: levier.candles(get, p, now) for p in FX}
+        old = fx15.archive()
+        forex = {p: fx15.candles(get, p, old) for p in FX}
     except Exception as e:
         forex = {}
-        print(f"Robot levier sărit ({type(e).__name__}).")
+        print(f"Forex și Levier sărite ({type(e).__name__}).")
     status_ = "--status" in sys.argv
     try:   # fișierul agentului nu trebuie să oprească mesajele roboților
         decisions = json.loads(Path(os.environ.get("AGENT_FILE") or agent.FILE).read_text())

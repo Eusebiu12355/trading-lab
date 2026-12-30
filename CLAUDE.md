@@ -37,13 +37,13 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 
 ## Cod
 - `user_data/strategies/`: `risk.py` (limite), `lab_base.py` (bază comună), 3 strategii.
-- `lab/semnale.py` + `.github/workflows/semnale.yml`: 4 roboți de joacă (Trend, Spargere, Elan, Forex) pe Telegram, rulează de pe `main` din oră în oră (GitHub poate întârzia). Test: `tests/test_semnale.py`.
+- `lab/semnale.py` + `.github/workflows/semnale.yml`: roboți de joacă pe Telegram (pe 4h: Trend, Spargere, Elan), rulează de pe `main` din oră în oră (GitHub poate întârzia). Test: `tests/test_semnale.py`.
 - `app/panou.html`: panou doar de privit, pentru robot (fără cumpărare manuală); logica repetă `lab/semnale.py`, deci se schimbă în ambele. Copie pentru telefon: `index.html` în repository-ul `Eusebiu12355/trading-panou` (de actualizat la fiecare schimbare). Panoul arată 9 jucători; deciziile agentului le citește din `decizii.json` din `trading-panou` (copiat zilnic de sarcina agentului).
 - `cloud/ceas/worker.js`: Cloudflare Worker `ceas-semnale` (cron din oră în oră, minutul 3) pornește workflow-ul în modul liniștit; secretul `GITHUB_TOKEN` stă doar în Cloudflare și expiră (de refăcut dacă mesajele întârzie din nou).
 - `lab/agent.py`: al 5-lea jucător, agentul AI (din 2026-12-30: 3 decizii pe zi, 10:37, 14:37, 18:37, pe graficul de 4 ore, știri doar dimineața; `agent/decizii.json` pe ramura `claude/focused-knuth-okrnpi`; workflow-ul de pe `main` o citește de acolo). Deciziile vechi nu se modifică niciodată.
 - `lab/demo15.py`: robotul de 15 minute al utilizatorului, pornit 2026-12-29 pe bani de joacă (picat la test; pornit ca să vadă). Pe Telegram și în panou. Ceasul Cloudflare rulează din oră în oră pentru el.
 - `lab/rapid.py`: robotul "Rapid" (15m, cumpără pe scădere), pe joacă din 2026-12-29; picat rău la test (2000 -> 208). Pe Telegram și în panou; aceeași logică în `app/panou.html`.
-- `lab/binar.py`, `lab/levier.py`: opțiuni binare și forex x10, numai pe joacă din 2026-12-30 (test: `lab/test_binar_levier.py`); aceeași logică în panou. Nu se trec pe bani reali.
+- `lab/binar.py` (opțiuni binare) și `lab/fx15.py` (Forex și Levier x10 pe 15m, din 2026-12-31): numai pe joacă, aceeași logică în panou, nu se trec pe bani reali. `python3 lab/fx15.py` completează `agent/fx15.json` (Kraken dă doar 7,5 zile; sarcina agentului îl rulează și îl copiază în `trading-panou`).
 - Teste: `python3 -m unittest tests/test_risk.py`. Backtest: `lab/backtest.sh` (în cloud `CLOUD=1`, circa 6 min), apoi `lab/raport.sh`.
 
 ## Stare

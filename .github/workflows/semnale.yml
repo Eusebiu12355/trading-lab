@@ -25,6 +25,9 @@ jobs:
         run: |
           if git fetch --depth 1 origin claude/focused-knuth-okrnpi && git show FETCH_HEAD:agent/decizii.json > "$RUNNER_TEMP/decizii.json"; then
             echo "AGENT_FILE=$RUNNER_TEMP/decizii.json" >> "$GITHUB_ENV"
+            if git show FETCH_HEAD:agent/fx15.json > "$RUNNER_TEMP/fx15.json"; then
+              echo "FX15_FILE=$RUNNER_TEMP/fx15.json" >> "$GITHUB_ENV"
+            fi
           fi
       - run: python3 lab/semnale.py ${{ github.event_name == 'workflow_dispatch' && !inputs.quiet && '--status' || '' }}
         env:
