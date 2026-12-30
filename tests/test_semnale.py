@@ -70,7 +70,7 @@ class TestSemnale(unittest.TestCase):
         closes = [100.0] * 25 + [110.0, 105.0]
         c = [(b.START + (i - 24) * d.M15, x, x, x, x) for i, x in enumerate(closes)]
         profit, bets, _ = b.replay(c, b.START)
-        self.assertEqual((bets[0][1], bets[0][3], profit), (-1, True, 16.0))
+        self.assertEqual((bets[0][1], bets[0][3], profit), (-1, True, 80.0))
 
     def test_elan_buys_big_candle_with_atr_stop(self):
         pos, events = s.replay(series(110.0), s.elan)

@@ -1,11 +1,11 @@
 """Robotul rapid, pe bani de joacă: cumpără pe scădere bruscă, vinde pe revenire (15m).
 
 RSI(14) < 30 = cumpără tot; vinde la RSI > 55, la -2% sau după 24 de ore.
-1000 € pe monedă, cost 0,25% pe operațiune (ca la ceilalți roboți).
+5000 € pe monedă, cost 0,25% pe operațiune (ca la ceilalți roboți).
 """
 import demo15
 
-CAPITAL, COST, N = 1000.0, 0.0025, 14
+CAPITAL, COST, N = 5000.0, 0.0025, 14
 START = 1798577100000  # ms UTC, momentul pornirii
 
 

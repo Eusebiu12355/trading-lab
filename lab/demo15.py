@@ -1,13 +1,13 @@
 """Robotul de 15 minute al utilizatorului (robot_demo.py), pe bani de joacă. PICAT la test.
 
 Regula neschimbată: închidere peste maximul celor 48 de lumânări dinainte = cumpără tot;
-sub minimul celor 24 = vinde tot; fără stop; 1000 € pe monedă.
+sub minimul celor 24 = vinde tot; fără stop; 5000 € pe monedă (10.000 în total, din 2026-12-31).
 Din 2026-12-30 cost 0,25% pe operațiune (comision + preț mai prost), ca la ceilalți roboți.
 Fără fișier de stare: se reface de fiecare dată de la START. Trimiterea o face semnale.py.
 """
 PAIRS = ("BTC-EUR", "ETH-EUR")
 M15 = 15 * 60 * 1000
-CAPITAL, COST = 1000.0, 0.0025
+CAPITAL, COST = 5000.0, 0.0025
 START = 1798555500000  # ms UTC, momentul pornirii
 
 

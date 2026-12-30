@@ -220,7 +220,7 @@ def binar_part(demo):
         p, bets, _ = binar.replay(c)
         profit, won, total = profit + p, won + sum(b[3] for b in bets), total + len(bets)
     rate = f"{won} câștigate din {total}" if total else "încă niciun pariu"
-    return [f"• Binar: {rate}."], f"   Binar (din 2.000): {num(binar.CAPITAL + profit)} €"
+    return [f"• Binar: {rate}."], f"   Binar (din 10.000): {num(binar.CAPITAL + profit)} €"
 
 
 def fx_part(forex, since):
@@ -285,7 +285,7 @@ def report(data, status, since=None, now=None, decisions=(), demo=None, forex=No
             new, mine, total, hold = demo_part(demo, since, bot, name)
             signals += new
             state += mine
-            extra.append(f"   {name} (din 2.000): {num(total)} € | dacă doar țineai: {num(hold)} €")
+            extra.append(f"   {name} (din 10.000): {num(total)} € | dacă doar țineai: {num(hold)} €")
     if demo:
         mine, line = binar_part(demo)
         state += mine

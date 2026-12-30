@@ -1,12 +1,12 @@
 """Robotul de opțiuni binare, numai pe joacă: benzi Bollinger (20, 2) pe 15m, contra mișcării.
 
 Prețul închide peste banda de sus = pariază că lumânarea următoare coboară; sub banda de jos = urcă.
-2000 € de joacă, 20 € pe pariu, câștig 80%.
+10.000 € de joacă, 100 € pe pariu, câștig 80%.
 Câștigă doar dacă prețul merge peste 0,02% în direcția aleasă (preț mai prost la broker). Binarele sunt interzise în UE pentru retail.
 """
 import demo15
 
-CAPITAL, STAKE, PAYOUT, SPREAD = 2000.0, 20.0, 0.8, 0.0002
+CAPITAL, STAKE, PAYOUT, SPREAD = 10_000.0, 100.0, 0.8, 0.0002
 START = 1798653600000  # ms UTC, momentul pornirii
 
 
