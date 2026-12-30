@@ -198,7 +198,7 @@ def demo_part(demo, since, bot=demo15, name="15min"):
     signals, state, total, hold = [], [], 0.0, 0.0
     for pair, c in demo.items():
         money_, qty, bought, ops = bot.replay(c, bot.START)
-        total += money_ + qty * c[-1][4]
+        total += money_ + qty * c[-1][4] * (1 - bot.COST)   # cât ai primi dacă ai vinde acum
         first = next((x[1] for x in c if x[0] >= bot.START), c[-1][4])
         hold += bot.CAPITAL * c[-1][4] / first
         for ts, kind, at, after, res in ops:
