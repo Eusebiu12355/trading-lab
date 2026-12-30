@@ -65,6 +65,18 @@ class TestSemnale(unittest.TestCase):
         ops = r.replay(c, r.START)[3]
         self.assertEqual([o[1] for o in ops], ["CUMPĂRĂ", "VINDE"])
 
+    def test_binary_bet_and_leverage_multiply(self):
+        b, d = s.binar, s.demo15
+        closes = [100.0] * 25 + [110.0, 105.0]
+        c = [(b.START + (i - 24) * d.M15, x, x, x, x) for i, x in enumerate(closes)]
+        profit, bets, _ = b.replay(c, b.START)
+        self.assertEqual((bets[0][1], bets[0][3], profit), (-1, True, 16.0))
+        lv = s.levier
+        days = [(lv.START + (i - 20) * lv.DAY, *[1.0 - i * 0.001] * 4) for i in range(20)]
+        money, side, entry, _ = lv.replay(days, days[-1][4] * 1.01)
+        self.assertEqual(side, 1)
+        self.assertTrue(5400 < money < 5600)   # +1% x levier 10
+
     def test_elan_buys_big_candle_with_atr_stop(self):
         pos, events = s.replay(series(110.0), s.elan)
         self.assertEqual(events[-1][1], "CUMPĂRĂ")

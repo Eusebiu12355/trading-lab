@@ -24,6 +24,8 @@ import risk  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent  # noqa: E402
+import binar  # noqa: E402
+import levier  # noqa: E402
 import demo15  # noqa: E402
 import rapid  # noqa: E402
 
@@ -211,7 +213,33 @@ def demo_part(demo, since, bot=demo15, name="15min"):
     return signals, state, total, hold
 
 
-def report(data, status, since=None, now=None, decisions=(), demo=None):
+def binar_part(demo):
+    """Opțiuni binare: (starea, linia de scor). Fără mesaj la fiecare pariu (sunt prea multe)."""
+    profit, won, total = 0.0, 0, 0
+    for c in demo.values():
+        p, bets, _ = binar.replay(c)
+        profit, won, total = profit + p, won + sum(b[3] for b in bets), total + len(bets)
+    rate = f"{won} câștigate din {total}" if total else "încă niciun pariu"
+    return [f"• Binar: {rate}."], f"   Binar (din 2.000): {num(binar.CAPITAL + profit)} €"
+
+
+def levier_part(forex, since):
+    """Forex cu levier: (mișcări noi, starea, linia de scor)."""
+    new, state, total = [], [], 0.0
+    for pair, (c, price_now) in forex.items():
+        money_, side, entry, moves = levier.replay(c, price_now)
+        total += money_
+        for ts, to, at in moves:
+            if ts > since:
+                what = {1: "🟢 pariază pe urcare", -1: "🔴 pariază pe coborâre", 0: "⚪ închide"}[to]
+                new.append(f"{what}: Levier x{levier.LEV} {coin(pair)} la {price(pair, at)}")
+        way = {1: "pe urcare", -1: "pe coborâre"}.get(side)
+        state.append(f"• Levier: {coin(pair)} {way}, de la {price(pair, entry)}." if side
+                     else f"• Levier: {coin(pair)}, fără poziție.")
+    return new, state, f"   Levier x{levier.LEV} (din 10.000): {num(total)} $"
+
+
+def report(data, status, since=None, now=None, decisions=(), demo=None, forex=None):
     """Textul mesajului sau "" dacă nu e nimic de spus."""
     last = max(c[-1][0] for c in data.values()) + H4      # închiderea ultimei lumânări
     now = now or last
@@ -255,6 +283,15 @@ def report(data, status, since=None, now=None, decisions=(), demo=None):
             signals += new
             state += mine
             extra.append(f"   {name} (din 2.000): {num(total)} € | dacă doar țineai: {num(hold)} €")
+    if demo:
+        mine, line = binar_part(demo)
+        state += mine
+        extra.append(line)
+    if forex:
+        new, mine, line = levier_part(forex, since)
+        signals += new
+        state += mine
+        extra.append(line)
     if not (signals or status):
         return ""
     when = datetime.fromtimestamp(last / 1000, ZoneInfo("Europe/Bucharest"))
@@ -317,13 +354,19 @@ def main():
     except Exception as e:
         demo = {}
         print(f"Robot 15min sărit ({type(e).__name__}).")
+    forex = {}
+    try:   # robotul cu levier nu trebuie să oprească mesajele celorlalți
+        forex = {p: levier.candles(get, p, now) for p in FX}
+    except Exception as e:
+        forex = {}
+        print(f"Robot levier sărit ({type(e).__name__}).")
     status_ = "--status" in sys.argv
     try:   # fișierul agentului nu trebuie să oprească mesajele roboților
         decisions = json.loads(Path(os.environ.get("AGENT_FILE") or agent.FILE).read_text())
-        text = report(data, status_, since, now, decisions, demo)
+        text = report(data, status_, since, now, decisions, demo, forex)
     except Exception as e:
         print(f"Agent AI sărit ({type(e).__name__}).")
-        text = report(data, status_, since, now, demo=demo)
+        text = report(data, status_, since, now, demo=demo, forex=forex)
     if text:
         send(text)
     else:
