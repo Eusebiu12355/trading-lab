@@ -28,6 +28,7 @@ import binar  # noqa: E402
 import fx15  # noqa: E402
 import demo15  # noqa: E402
 import rapid  # noqa: E402
+import turbo  # noqa: E402
 
 PAIRS = ("BTC-EUR", "ETH-EUR")
 FX = ("EURUSD", "GBPUSD")
@@ -145,7 +146,7 @@ def coin(pair):
 
 
 def price(pair, x):
-    return f"{x:.4f} $" if pair in FX else f"{num(x)} €"
+    return f"{x:.4f} $" if pair in FX else f"{x:.2f} €" if x < 500 else f"{num(x)} €"
 
 
 def money(name, x):
@@ -242,7 +243,7 @@ def fx_part(forex, since):
     return new, state, lines
 
 
-def report(data, status, since=None, now=None, decisions=(), demo=None, forex=None):
+def report(data, status, since=None, now=None, decisions=(), demo=None, forex=None, sol=None):
     """Textul mesajului sau "" dacă nu e nimic de spus."""
     last = max(c[-1][0] for c in data.values()) + H4      # închiderea ultimei lumânări
     now = now or last
@@ -286,6 +287,11 @@ def report(data, status, since=None, now=None, decisions=(), demo=None, forex=No
             signals += new
             state += mine
             extra.append(f"   {name} (din 10.000): {num(total)} € | dacă doar țineai: {num(hold)} €")
+    if sol:
+        new, mine, total, hold = demo_part(sol, since, turbo, "Turbo")
+        signals += new
+        state += mine
+        extra.append(f"   Turbo (din 10.000): {num(total)} € | dacă doar țineai: {num(hold)} €")
     if demo:
         mine, line = binar_part(demo)
         state += mine
@@ -349,6 +355,11 @@ def main():
     except Exception as e:
         demo = {}
         print(f"Robot 15min sărit ({type(e).__name__}).")
+    sol = {}
+    try:   # Solana nu trebuie să oprească mesajele celorlalți
+        sol = {p: demo15.candles(get, p) for p in turbo.PAIRS}
+    except Exception as e:
+        print(f"Turbo sărit ({type(e).__name__}).")
     forex = {}
     try:   # robotul cu levier nu trebuie să oprească mesajele celorlalți
         old = fx15.archive()
@@ -359,10 +370,10 @@ def main():
     status_ = "--status" in sys.argv
     try:   # fișierul agentului nu trebuie să oprească mesajele roboților
         decisions = json.loads(Path(os.environ.get("AGENT_FILE") or agent.FILE).read_text())
-        text = report(data, status_, since, now, decisions, demo, forex)
+        text = report(data, status_, since, now, decisions, demo, forex, sol)
     except Exception as e:
         print(f"Agent AI sărit ({type(e).__name__}).")
-        text = report(data, status_, since, now, demo=demo, forex=forex)
+        text = report(data, status_, since, now, demo=demo, forex=forex, sol=sol)
     if text:
         send(text)
     else:
