@@ -214,3 +214,4 @@ Test pe trecut, regula neschimbată (lab/test_demo15.py), BTC și ETH în USDT (
 - 2026-12-31: robot nou "Turbo" (SOL-EUR, 15m, sub banda Bollinger cumpără, la medie vinde), la cererea utilizatorului (o monedă rapidă). PICAT: cu cost 0,25% 10.000 -> 1 pe SOL-USDT 2024-01..2026-06 (fără cost 12.620, doar ții 7.076). Panoul: cursa roboților și grafic pe tot parcursul.
 - 2026-12-31: panou: carduri cu linia fiecărui robot (în locul barelor) și ecran "Live" (scalping 1m pe BTC/ETH, urcare și coborâre, ultimele 24h, numai în panou), arată rezultatul fără taxe și cu 0,10% pe parte. Netestat; nu intră în cursă.
 - 2026-12-31: ecranul "Live" trecut de pe 1m pe 5m, la cererea utilizatorului (aceleași reguli; ieșirea după 15 lumânări = 75 min).
+- 2026-12-31: bugetul ecranului "Live" resetat la 10.000, la cererea utilizatorului; totalul se adună de la resetare (nu mai e fereastră de 24h).
