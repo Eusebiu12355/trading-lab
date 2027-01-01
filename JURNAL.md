@@ -216,3 +216,4 @@ Test pe trecut, regula neschimbată (lab/test_demo15.py), BTC și ETH în USDT (
 - 2026-12-31: ecranul "Live" trecut de pe 1m pe 5m, la cererea utilizatorului (aceleași reguli; ieșirea după 15 lumânări = 75 min).
 - 2026-12-31: bugetul ecranului "Live" resetat la 10.000, la cererea utilizatorului; totalul se adună de la resetare (nu mai e fereastră de 24h).
 - 2027-01-01: agentul AI redus de la 3 decizii la una pe zi (10:37), la cererea utilizatorului, ca să consume mai puțin.
+- 2027-01-01: agentul AI mutat într-o conversație separată, scurtă (sarcina veche dezactivată), ca să consume mai puțin.
