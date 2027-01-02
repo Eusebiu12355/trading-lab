@@ -232,6 +232,7 @@ V3.0 (2027-01-02, cerută de utilizator): RESPINSĂ, varianta aleasă pe 2021-20
 ## 2027-01-02 - Închideri și V2.9b pe joacă (cerute de utilizator)
 Închiși, cu soldul din 10.000 la ora închiderii: Rapid 9.561, Turbo 9.688, Binar 8.700, 15min 9.933, Forex 9.997, Levier 9.686, Agent AI 9.942.
 De ce: Rapid și Turbo pierd aproape tot pe trecut; 15min picat; Binar pică la cel mai mic preț mai prost și e interzis în UE; Levier picat; Forex e aceeași regulă fără levier, netestată, și avea nevoie zilnic de Claude pentru arhivă; agentul AI consumă usage, 22 de decizii fără niciun avantaj măsurabil (eșantion prea mic ca să fie dovadă).
-Rămân: Trend, Spargere, Elan (au mers pe anii lungi, au picat pe 2026 H1; nu costă nimic) și ecranul Live.
+Rămân: Trend, Spargere, Elan (au mers pe anii lungi, au picat pe 2026 H1; nu costă nimic).
+Ecranul Live (scalping 5m) închis și el, la cererea utilizatorului: 10.000 -> 8.781 în nici două zile, 81 de tranzacții; pierdea și fără taxe (9.542).
 V2.9b: lab/v29b.py, criterii în rapoarte/criterii_v29b.md. Repetiție pe 23-31 dec 2026, date deja văzute, nu se numără: 1.000 -> 1.020,50 (backtest la închidere: 1.030). Ponderile sunt identice cu backtestul.
 Finanțarea zilnică e refăcută din primă: corelație 0,999 pe 20 de monede în noiembrie, 0,97 pe toate în decembrie; BNB reparat (fără dobândă).
