@@ -101,3 +101,19 @@ Au intrat H (aproape de maxim, Sharpe 1,41) și XV (impuls/volatilitate, 0,94); 
 Pică regula: scăderea pe 2025-2026 e mai mare. H singură pierde pe 2025-2026 (-0,104% pe zi). La același risc ca V2.9b: 8.928 USD, scădere 2025-2026 18%, tot peste.
 O zi întârziere: 8.117. Costuri x3: 4.416. Fără cele mai bune 10 monede: 1.481 (V2.9b: 1.190). Ferestrele vecine (XV 14/60, H 60/180) dau 10.929-17.153.
 "Numai +XV" arată mai bine (10.433; iul-dec -1,4%), dar e ales după ce s-au văzut cifrele, deci nu se acceptă.
+
+## 10. V3.2 (criterii: rapoarte/criterii_v32.md; lab/v32.py, lab/v32_date.py): RESPINSĂ, ambele variante
+Robotul alege lunar din 18 familii, numai după ultimele 365 de zile. Trei familii noi: presiune de cumpărare, mărimea tranzacțiilor, impuls confirmat.
+
+| 1.000 USD, 2022-2026 | V2.9b | V3.2a | V3.2b (max. 5% pe monedă) |
+|---|---:|---:|---:|
+| Sold | 2.777 | 1.516 | 1.771 |
+| Comision și alunecare | 510 | 513 | 469 |
+| % pe zi | 0,056 | 0,023 | 0,031 |
+| Scădere maximă | 37,7% | 47,0% | 39,1% |
+| Sharpe | 0,92 | 0,42 | 0,57 |
+| Costuri duble | 1.910 | 934 | 1.205 |
+| iul-dec 2026 | -1,2% | -12,0% | -7,3% |
+
+Lecția: când alegerea se face numai din trecut, randamentul e cam jumătate din al versiunii alese de noi după ce am văzut anii.
+Fără cele mai bune 10 monede, toate pierd (734 / 285 / 418). Plafonul de 5% ajută puțin, nu rezolvă.

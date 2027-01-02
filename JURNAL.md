@@ -240,3 +240,6 @@ Finanțarea zilnică e refăcută din primă: corelație 0,999 pe 20 de monede �
 ## 2027-01-02 - V3.1: 12 idei noi (cerută explicit de utilizator, deși căutarea pe trecut era oprită)
 RESPINSĂ după regula scrisă înainte: +0,118% pe zi pe 2021-2026 fără levier (13.257 din 1.000), dar scădere mai mare decât V2.9b pe 2025-2026 (21,3% față de 16,1%) și -10,9% pe iul-dec 2026. 10 idei din 12 nu au trecut de intrare.
 Ambele versiuni depind de câteva monede: fără cele mai bune 10, V2.9b rămâne la 1.190 și V3.1 la 1.481. V2.9b de pe joacă nu s-a schimbat.
+
+## 2027-01-02 - V3.2: robotul își alege singur regulile, lunar (cerută de utilizator)
+RESPINSĂ în ambele variante: 1.516 și 1.771 din 1.000 pe 2022-2026, față de 2.777 la V2.9b, cu scădere mai mare. Alegerea cinstită, numai din trecut, dă cam jumătate: cifrele V2.9b sunt probabil umflate de faptul că au fost alese după. Datele noi (presiune de cumpărare, mărimea tranzacțiilor) nu au adus un avantaj.
