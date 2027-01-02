@@ -217,3 +217,8 @@ Test pe trecut, regula neschimbată (lab/test_demo15.py), BTC și ETH în USDT (
 - 2026-12-31: bugetul ecranului "Live" resetat la 10.000, la cererea utilizatorului; totalul se adună de la resetare (nu mai e fereastră de 24h).
 - 2027-01-01: agentul AI redus de la 3 decizii la una pe zi (10:37), la cererea utilizatorului, ca să consume mai puțin.
 - 2027-01-01: agentul AI mutat într-o conversație separată, scurtă (sarcina veche dezactivată), ca să consume mai puțin.
+
+## 2027-01-02 - Crypto Quant Lab: V2.6 auditat, V2.7 și V2.8 (cerute de utilizator)
+Detalii: rapoarte/v27/RAPORT.md, criterii scrise înainte: rapoarte/criterii_v27.md. V2.6 se reface (2.054 USD), dar trăiește din execuția maker; la piață pierde (603).
+V2.7 (4 familii, 787 de perpetuale): NU TRECE, +13,7% pe test, Sharpe 0,82. V2.8 (puternice contra slabe): candidat, +0,073% pe zi 2021-2026H1, ales după test, neconfirmat.
+Ținta 0,1% pe zi neatinsă, 1% pe zi nerealistă. Confirmarea V2.8 pe iul-dec 2026 așteaptă acordul utilizatorului.

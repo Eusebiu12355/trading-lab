@@ -25,7 +25,7 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - `.claude/skills/freqtrade-*` (sursă externă, vezi SURSA.md): citește la etapele 3 și 4. CLAUDE.md are prioritate.
 
 ## Pornire
-- Repository privat: `Eusebiu12355/trading-lab`, ramura `main`. Împinge după fiecare etapă.
+- Repository `Eusebiu12355/trading-lab` (PUBLIC la 2027-01-02, deci nimic personal în el), ramura `main`. Împinge după fiecare etapă.
 - Sesiune nouă: datele nu sunt în git (`TF="15m 1h 4h"`: `CLOUD=1 lab/descarca.sh 20240801- BTC/EUR ETH/EUR`, `CLOUD=1 lab/descarca.sh 20210101- BTC/USDT ETH/USDT`, `TF=1d` cu 20231101- EUR și 20200101- USDT, apoi `lab/verifica.sh`); `.env` se face din `.env.example` (parola și cheia JWT completate, altfel nu pornește).
 - Rețeaua mediului trebuie să permită `eea.okx.com` și `www.okx.com`.
 - Pe calculator: `docker compose up -d`, panou la http://127.0.0.1:8080, parola în `.env`.
@@ -45,6 +45,7 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - `lab/rapid.py`: robotul "Rapid" (15m, cumpără pe scădere), pe joacă din 2026-12-29; picat rău la test (2000 -> 208). Pe Telegram și în panou; aceeași logică în `app/panou.html`.
 - `lab/binar.py` (opțiuni binare) și `lab/fx15.py` (Forex și Levier x10 pe 15m, din 2026-12-31): numai pe joacă, aceeași logică în panou, nu se trec pe bani reali. `python3 lab/fx15.py` completează `agent/fx15.json` (Kraken dă doar 7,5 zile; sarcina agentului îl rulează și îl copiază în `trading-panou`).
 - `lab/turbo.py`: "Turbo" pe SOL-EUR (15m), pe joacă din 2026-12-31; picat rău la test (10.000 -> 1 cu taxe). În panou și (după main) pe Telegram.
+- `lab/v27*.py`, `lab/v28*.py`, `lab/v26_audit.py`: Crypto Quant Lab (perpetuale, continuarea V2.6 din ChatGPT). Raport: `rapoarte/v27/RAPORT.md`. Date: `lab/v27_date.py` (4 min). Iul-dec 2026 nedescărcat, păstrat pentru confirmarea V2.8.
 - Teste: `python3 -m unittest tests/test_risk.py`. Backtest: `lab/backtest.sh` (în cloud `CLOUD=1`, circa 6 min), apoi `lab/raport.sh`.
 
 ## Stare

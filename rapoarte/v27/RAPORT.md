@@ -1,0 +1,54 @@
+# Crypto Quant Lab: audit V2.6, V2.7, V2.8 (2027-01-02)
+
+Totul e simulare. 0,1% pe zi = +44% pe an; 1% pe zi = de 38 de ori pe an.
+
+## 1. Audit V2.6 (arhiva utilizatorului, lab/v26_audit.py)
+Refăcut: 2.054 USD (original 2.053), 931 de tranzacții, scădere 25%. Ratele orare Kraken și predicțiile ETH lipsesc din arhivă.
+
+| Execuție | Sold din 1.000 | % pe zi |
+|---|---:|---:|
+| Ca în V2.6 (toate intrările cu ordin limită, maker) | 2.054 | +0,066 |
+| Umplere doar dacă prețul trece de limită cu 0,03% | 1.413 | +0,032 |
+| Cu 0,05% | 1.032 | +0,003 |
+| Totul la piață, 0,05% + 0,02% alunecare | 603 | -0,046 |
+
+- Direcția nu e la întâmplare: 0 din 400 de variante cu direcții aleatoare o bat. Dar câștigul e cât costul execuției.
+- Interval 90% pe zi: -0,003% .. +0,134%. Levier 1,5: aceeași calitate, scădere 36%.
+- Variantele cu tranzacții dese pierd: ETH8 (4,9 pe zi) 1.000 -> 8 USD; ETHfast -> 156; ETHvote -> 401.
+
+## 2. V2.7 (criterii scrise înainte: rapoarte/criterii_v27.md)
+787 de perpetuale Binance, inclusiv delistate, finanțare reală, taker Kraken 0,05% + alunecare. 31 de variante în 6 familii;
+au rămas 4: trend BTC/ETH, puternice contra slabe (X), finanțare (F), finanțare fără direcție (C).
+
+Test iul 2025 - iun 2026, o singură rulare: +13,7%, +0,035% pe zi, scădere 14,5%, Sharpe 0,82 (BTC: -45%). Costuri x2: +8,7%.
+**NU TRECE** (Sharpe cerut peste 1). Ținta de 0,1% neatinsă. Regulile rapide, pe 1 oră, au picat toate.
+
+## 3. V2.8 (candidat, neconfirmat; lab/v28.py)
+Doar familia X, media ferestrelor 7/14/30 zile, primele 20 de monede, 5 cumpărate și 5 vândute, mărime după volatilitate 20%
+pe an, fără levier. Aleasă DUPĂ ce s-a văzut testul V2.7, deci cifrele sunt optimiste.
+
+| | 2021 - iun 2026 | 2024 - iun 2026 |
+|---|---:|---:|
+| Sold din 1.000 USD | 4.287 | 2.434 |
+| Din preț | +2.828 | +1.107 |
+| Din finanțare | +1.282 | +573 |
+| Comision și alunecare | -823 | -246 |
+| Profit net | +3.287 | +1.434 |
+| % pe zi | +0,073 | +0,098 |
+| Scădere maximă | 24,1% | 20,2% |
+| Sharpe | 1,15 | 1,34 |
+
+Pe ani: +44%, +3%, +18%, +7%, +87%, +21% (6 luni). Zile pe plus 51%. Luni pe plus 37 din 66. Cea mai lungă perioadă sub maxim: 282 de zile.
+În jur de 13 ajustări de poziție pe zi, în fiecare zi.
+
+Slăbiciuni: fără cele mai bune 10 monede -0,009% pe zi; fără cele mai bune 10 zile +0,027%; costuri x3 +0,027%; numai monede
+aflate azi pe Kraken +0,050%. Vecinii (7 zile, primele 10) sunt mult mai slabi. La 1.000 USD pozițiile sunt mici (zeci de dolari).
+Date Binance, nu Kraken; fără marjă și lichidări.
+
+## 4. Ținta de 1% pe zi
+La mărime ideală, creșterea zilnică maximă e Sharpe^2 / 2 / 365. 1% pe zi cere Sharpe 2,7 susținut, cu volatilitate 270% pe an.
+Cel mai bun Sharpe de aici e 1,15-1,34. Levierul nu schimbă Sharpe-ul, deci nu duce acolo.
+
+## 5. Confirmarea V2.8 (stabilită acum, înainte de a vedea datele)
+iul - dec 2026, nedescărcat. O singură rulare a lab/v28.py, neschimbat. Trece dacă: profit net > 0, scădere < 15%, profit și cu
+costuri x2. Apoi cel puțin 3 luni pe bani de joacă. Fără bani reali.
