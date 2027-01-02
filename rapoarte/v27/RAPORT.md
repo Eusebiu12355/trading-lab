@@ -66,3 +66,20 @@ Numai cripto, 3 ferestre pe familie. 8 combinații, toate în v29.json. Aleasă 
 2021-2026: 1.000 -> 5.068 USD, +0,074% pe zi, scădere 40,5%, Sharpe 1,22; costuri x2: +201%. Preț +2.572, finanțare +2.929, costuri -1.433.
 Pe ani: +124, -36, +64, +25, +51, +14%. Iul-dec 2026: -1,9%. Ținta de 0,1% pe zi neatinsă (ar fi 8.934 USD).
 Toate datele fuseseră văzute, deci nu e dovadă. Raport colorat: raport.html (lab/v29_raport.py).
+
+## 8. V3.0 (criterii: rapoarte/criterii_v30.md; lab/v30.py): RESPINSĂ
+Aleasă pe 2021-2024: ABC (Sharpe 1,80). Pe 2025-2026: +26,6%, Sharpe 0,64, scădere 21%, față de V2.9 +72,3%, Sharpe 1,04, scădere 16,3%. Pică regula.
+Mărimea după volatilitate (C) și plafonul de risc (D) au stricat. Toate cele 5 trepte sunt în v30.json.
+
+Treapta A (aceleași semnale, ordinele opuse se anulează) e numită V2.9b: 1.000 -> 6.342 USD, +0,084% pe zi, scădere 39%, costuri 1.270.
+Aleasă după ce s-au văzut cifrele; 2025-2026 nu e confirmare. Costuri x2: 4.108. O zi întârziere: 4.554. Iul-dec 2026: -1,2%.
+AB arată mai bine pe total (6.978), dar are -7,8% pe iul-dec 2026 și nu a fost aleasă de regulă.
+
+V2.9b cu levier (informativ; fără chemări în marjă și fără impactul mărimii ordinelor):
+
+| Levier | Sold | % pe zi | Scădere | 2022 | iul-dec 2026 |
+|---|---:|---:|---:|---:|---:|
+| 1 | 6.342 | 0,084 | 39% | -34% | -1,2% |
+| 1,5 | 14.024 | 0,121 | 53% | -48% | -2,8% |
+| 2 | 28.547 | 0,153 | 64% | -58% | -5,1% |
+| 3 | 92.919 | 0,207 | 79% | -74% | -11,4% |
