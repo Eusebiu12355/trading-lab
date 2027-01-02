@@ -60,3 +60,9 @@ Pică toate cele 3 criterii. Verificare: aceeași rulare dă 4.287 USD pentru 20
 Date: la primele 20 de monede nu lipsește finanțarea în nicio zi.
 Observație, nu scuză: în primele 20 au intrat și contracte pe acțiuni (KORU, SOXS, SNDK). Regula înghețată nu le excludea.
 Orice variantă nouă se poate dovedi de acum numai pe date viitoare; perioada păstrată e consumată.
+
+## 7. V2.9 (criterii: rapoarte/criterii_v29.md; lab/v29.py): candidat, NEDOVEDIT
+Numai cripto, 3 ferestre pe familie. 8 combinații, toate în v29.json. Aleasă după regulă: trend + puternice/slabe + finanțare (TXF).
+2021-2026: 1.000 -> 5.068 USD, +0,074% pe zi, scădere 40,5%, Sharpe 1,22; costuri x2: +201%. Preț +2.572, finanțare +2.929, costuri -1.433.
+Pe ani: +124, -36, +64, +25, +51, +14%. Iul-dec 2026: -1,9%. Ținta de 0,1% pe zi neatinsă (ar fi 8.934 USD).
+Toate datele fuseseră văzute, deci nu e dovadă. Raport colorat: raport.html (lab/v29_raport.py).

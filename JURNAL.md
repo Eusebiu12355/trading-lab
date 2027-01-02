@@ -224,3 +224,5 @@ V2.7 (4 familii, 787 de perpetuale): NU TRECE, +13,7% pe test, Sharpe 0,82. V2.8
 Ținta 0,1% pe zi neatinsă, 1% pe zi nerealistă. Confirmarea V2.8 pe iul-dec 2026 așteaptă acordul utilizatorului.
 
 Confirmare V2.8 pe iul-dec 2026 (acord utilizator, o singură rulare): RESPINS. -13,7%, scădere 18,5%, toate cele 6 luni pe minus. Costurile au fost doar 2,7%: a greșit direcția, nu taxele. Perioada păstrată e consumată pentru perpetuale; testul final EUR rămâne nerulat, dar piața din iul-dec 2026 e acum parțial cunoscută.
+
+V2.9 (2027-01-02, cerută de utilizator): 8 combinații, aleasă TXF după regula scrisă înainte. +0,074% pe zi 2021-2026, dar scădere 40,5% și -1,9% pe iul-dec 2026. Nedovedită; numai urmărirea înainte pe bani de joacă (6 luni) contează. Nu e pornită.

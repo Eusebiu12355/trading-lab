@@ -45,7 +45,7 @@ Sistem de trading crypto, întâi simulat. Utilizator începător: explicații s
 - `lab/rapid.py`: robotul "Rapid" (15m, cumpără pe scădere), pe joacă din 2026-12-29; picat rău la test (2000 -> 208). Pe Telegram și în panou; aceeași logică în `app/panou.html`.
 - `lab/binar.py` (opțiuni binare) și `lab/fx15.py` (Forex și Levier x10 pe 15m, din 2026-12-31): numai pe joacă, aceeași logică în panou, nu se trec pe bani reali. `python3 lab/fx15.py` completează `agent/fx15.json` (Kraken dă doar 7,5 zile; sarcina agentului îl rulează și îl copiază în `trading-panou`).
 - `lab/turbo.py`: "Turbo" pe SOL-EUR (15m), pe joacă din 2026-12-31; picat rău la test (10.000 -> 1 cu taxe). În panou și (după main) pe Telegram.
-- `lab/v27*.py`, `lab/v28*.py`, `lab/v26_audit.py`: Crypto Quant Lab (perpetuale, continuarea V2.6 din ChatGPT). Raport: `rapoarte/v27/RAPORT.md`. Date: `lab/v27_date.py` (4 min). V2.6 fragil, V2.7 picat, V2.8 RESPINS la confirmarea pe iul-dec 2026 (-13,7%). Perioada e consumată: idei noi se dovedesc numai pe date viitoare.
+- `lab/v27*.py`, `lab/v28*.py`, `lab/v26_audit.py`: Crypto Quant Lab (perpetuale, continuarea V2.6 din ChatGPT). Raport: `rapoarte/v27/RAPORT.md`. Date: `lab/v27_date.py` (4 min). V2.6 fragil, V2.7 picat, V2.8 RESPINS la confirmarea pe iul-dec 2026 (-13,7%). Perioada e consumată: idei noi se dovedesc numai pe date viitoare. V2.9 (`lab/v29.py`, criterii `rapoarte/criterii_v29.md`): candidat nedovedit, nepornit; raport colorat: `lab/v29_raport.py`.
 - Teste: `python3 -m unittest tests/test_risk.py`. Backtest: `lab/backtest.sh` (în cloud `CLOUD=1`, circa 6 min), apoi `lab/raport.sh`.
 
 ## Stare
