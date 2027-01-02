@@ -134,3 +134,9 @@ Doar ții SPY în aceeași perioadă: +225%, scădere 33,7%, Sharpe 0,86. Partea
 
 Levierul e informativ și fără dobândă la bani împrumutați, deci prea optimist. Partea crypto rămâne aleasă după fapt.
 ETF-urile din SUA nu se pot cumpăra de obicei de persoane obișnuite din UE; pe bani reali ar trebui variante europene. Banii sunt calculați în lab/v33_bani.py.
+
+## 12. V3.4, ordine răbdătoare (criterii: rapoarte/criterii_v34.md; lab/v34.py): NU TRECE, la limită
+4.442 de ordine V2.9b din 300 de zile trase la sorți, prețuri la 5 minute. Aleasă pe prima jumătate: așteptare 1 oră.
+Confirmare: cost 0,0777% în loc de 0,0946%; economie 0,017% (cerut peste 0,02%), interval 90% -0,010%..+0,039% (cerut peste zero).
+94% din ordine s-ar executa la preț fix (pe jumătatea de alegere), dar restul sunt cele care fug și mănâncă mare parte din economie. 3 și 8 ore: mai slab.
+Cu costul măsurat: V2.9b 6.854 în loc de 6.342, V3.3 3.340 în loc de 3.211. Ideal, toate maker fără ordine ratate: 8.930 și 3.818 (nerealist).

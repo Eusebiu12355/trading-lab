@@ -246,3 +246,6 @@ RESPINSĂ în ambele variante: 1.516 și 1.771 din 1.000 pe 2022-2026, față de
 
 ## 2027-01-02 - V3.3: V2.9b plus piețele clasice (cerută de utilizator)
 ACCEPTATĂ după regula scrisă înainte: 3.211 din 1.000 pe 2021-2026 (+0,053% pe zi), scădere 25,5% în loc de 38,9%, Sharpe mai bun. Câștigă mai puțin decât V2.9b, dar mai liniștit. Partea clasică a trecut pe ani nevăzuți (2019-2026); partea crypto rămâne nedovedită. Iul-dec 2026: -4,9%. Nepornită.
+
+## 2027-01-02 - V3.4: ordine la preț fix în loc de piață (cerută de utilizator)
+NU TRECE, la limită: economie 0,017% din rulaj (cerut 0,02%), interval care include zero. Nici măcar execuția perfectă n-ar duce V2.9b clar peste 0,1% pe zi (0,100%). Execuția nu se schimbă.
