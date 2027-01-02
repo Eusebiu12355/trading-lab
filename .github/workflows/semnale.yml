@@ -21,14 +21,6 @@ jobs:
         run: echo "SINCE=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/semnale.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].run_started_at // ""' || true)" >> "$GITHUB_ENV"
         env:
           GH_TOKEN: ${{ github.token }}
-      - name: Deciziile agentului AI
-        run: |
-          if git fetch --depth 1 origin claude/focused-knuth-okrnpi && git show FETCH_HEAD:agent/decizii.json > "$RUNNER_TEMP/decizii.json"; then
-            echo "AGENT_FILE=$RUNNER_TEMP/decizii.json" >> "$GITHUB_ENV"
-            if git show FETCH_HEAD:agent/fx15.json > "$RUNNER_TEMP/fx15.json"; then
-              echo "FX15_FILE=$RUNNER_TEMP/fx15.json" >> "$GITHUB_ENV"
-            fi
-          fi
       - run: python3 lab/semnale.py ${{ github.event_name == 'workflow_dispatch' && !inputs.quiet && '--status' || '' }}
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -40,6 +32,47 @@ jobs:
           "https://api.telegram.org/bot$TELEGRAM_TOKEN/setChatMenuButton"
           --data-urlencode "chat_id=$TELEGRAM_CHAT_ID"
           --data-urlencode 'menu_button={"type":"web_app","text":"Roboți","web_app":{"url":"https://eusebiu12355.github.io/trading-panou/?v=5"}}'
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  v29b:                      # robotul zilnic V2.9b: lucrează o dată pe zi, după ce apare arhiva zilei (circa 09-11 UTC)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true  # o problemă aici nu trebuie să repete semnalele celorlalți
+    permissions:
+      contents: write        # scrie doar pe ramura date-v29b
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mai e ceva de facut azi?
+        id: gata
+        run: |
+          git config user.name "robot-v29b"
+          git config user.email "robot-v29b@users.noreply.github.com"
+          if git ls-remote --exit-code origin refs/heads/date-v29b > /dev/null; then
+            git fetch --depth 1 origin date-v29b
+            git worktree add -B date-v29b stare FETCH_HEAD
+          elif [ $? -eq 2 ]; then
+            git worktree add --orphan -b date-v29b stare
+          else
+            exit 1
+          fi
+          ieri=$(date -u -d yesterday +%F)
+          azi=$(python3 -c "import json;print(json.load(open('stare/stare.json'))['zi'])" 2>/dev/null || true)
+          zip="https://s3-ap-northeast-1.amazonaws.com/data.binance.vision/data/futures/um/daily/klines/BTCUSDT/1d/BTCUSDT-1d-$ieri.zip"
+          if [ "$azi" != "$ieri" ] && curl -sfI -o /dev/null "$zip"; then echo "lucru=da" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.gata.outputs.lucru == 'da'
+        run: pip install -q pandas==3.0.5 numpy==2.5.3
+      - name: Robotul
+        if: steps.gata.outputs.lucru == 'da'
+        run: |
+          python3 lab/v29b.py stare > "$RUNNER_TEMP/mesaj.txt"
+          cat "$RUNNER_TEMP/mesaj.txt"
+          cd stare
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "V2.9b: $(date -u +%F)"
+          git push origin HEAD:date-v29b
+          cd .. && python3 lab/v29b.py trimite stare
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

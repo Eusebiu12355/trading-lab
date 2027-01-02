@@ -228,3 +228,10 @@ Confirmare V2.8 pe iul-dec 2026 (acord utilizator, o singură rulare): RESPINS. 
 V2.9 (2027-01-02, cerută de utilizator): 8 combinații, aleasă TXF după regula scrisă înainte. +0,074% pe zi 2021-2026, dar scădere 40,5% și -1,9% pe iul-dec 2026. Nedovedită; numai urmărirea înainte pe bani de joacă (6 luni) contează. Nu e pornită.
 
 V3.0 (2027-01-02, cerută de utilizator): RESPINSĂ, varianta aleasă pe 2021-2024 e mai slabă decât V2.9 pe 2025-2026. Rămâne V2.9b (V2.9 cu ordinele opuse anulate): +0,084% pe zi, scădere 39%, nedovedită. Levierul 1,5 trece de 0,1% pe zi pe hârtie, dar cu scădere de 53%.
+
+## 2027-01-02 - Închideri și V2.9b pe joacă (cerute de utilizator)
+Închiși, cu soldul din 10.000 la ora închiderii: Rapid 9.561, Turbo 9.688, Binar 8.700, 15min 9.933, Forex 9.997, Levier 9.686, Agent AI 9.942.
+De ce: Rapid și Turbo pierd aproape tot pe trecut; 15min picat; Binar pică la cel mai mic preț mai prost și e interzis în UE; Levier picat; Forex e aceeași regulă fără levier, netestată, și avea nevoie zilnic de Claude pentru arhivă; agentul AI consumă usage, 22 de decizii fără niciun avantaj măsurabil (eșantion prea mic ca să fie dovadă).
+Rămân: Trend, Spargere, Elan (au mers pe anii lungi, au picat pe 2026 H1; nu costă nimic) și ecranul Live.
+V2.9b: lab/v29b.py, criterii în rapoarte/criterii_v29b.md. Repetiție pe 23-31 dec 2026, date deja văzute, nu se numără: 1.000 -> 1.020,50 (backtest la închidere: 1.030). Ponderile sunt identice cu backtestul.
+Finanțarea zilnică e refăcută din primă: corelație 0,999 pe 20 de monede în noiembrie, 0,97 pe toate în decembrie; BNB reparat (fără dobândă).

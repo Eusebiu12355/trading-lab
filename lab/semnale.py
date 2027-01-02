@@ -1,7 +1,7 @@
 """Semnale pentru joacă (bani virtuali), trimise pe Telegram. Nu cumpără și nu vinde nimic.
 
 Roboți pe 4h, fiecare cu banii lui: Trend, Spargere, Elan (BTC, ETH). Regulile au PICAT la test.
-Forex și Levier pe 15 minute sunt în fx15.py (netestați pe termen lung).
+Ceilalți (15min, Rapid, Turbo, Binar, Forex, Levier, Agent AI) sunt închiși din 2027-01-02. V2.9b are mesajul lui (v29b.py).
 Fără fișiere de stare: poziția se reface de fiecare dată din ultimele lumânări.
 Folosire: python3 lab/semnale.py [--status]
 SINCE (ora ultimei rulări reușite, ISO) recuperează semnalele ratate din ultimele 24 de ore.
@@ -347,33 +347,8 @@ def main():
     since = os.environ.get("SINCE")
     since = since and datetime.fromisoformat(since.replace("Z", "+00:00")).timestamp() * 1000 - 120_000
     now = datetime.now(timezone.utc).timestamp() * 1000
-    demo = {}
-    try:   # robotul de 15 minute nu trebuie să oprească mesajele celorlalți
-        demo = {p: demo15.candles(get, p) for p in demo15.PAIRS}
-        if any(now - (c[-1][0] + demo15.M15) > H4 for c in demo.values()):
-            raise ValueError("date vechi")
-    except Exception as e:
-        demo = {}
-        print(f"Robot 15min sărit ({type(e).__name__}).")
-    sol = {}
-    try:   # Solana nu trebuie să oprească mesajele celorlalți
-        sol = {p: demo15.candles(get, p) for p in turbo.PAIRS}
-    except Exception as e:
-        print(f"Turbo sărit ({type(e).__name__}).")
-    forex = {}
-    try:   # robotul cu levier nu trebuie să oprească mesajele celorlalți
-        old = fx15.archive()
-        forex = {p: fx15.candles(get, p, old) for p in FX}
-    except Exception as e:
-        forex = {}
-        print(f"Forex și Levier sărite ({type(e).__name__}).")
-    status_ = "--status" in sys.argv
-    try:   # fișierul agentului nu trebuie să oprească mesajele roboților
-        decisions = json.loads(Path(os.environ.get("AGENT_FILE") or agent.FILE).read_text())
-        text = report(data, status_, since, now, decisions, demo, forex, sol)
-    except Exception as e:
-        print(f"Agent AI sărit ({type(e).__name__}).")
-        text = report(data, status_, since, now, demo=demo, forex=forex, sol=sol)
+    # închiși la 2027-01-02 (vezi JURNAL.md): 15min, Rapid, Turbo, Binar, Forex, Levier, Agent AI
+    text = report(data, "--status" in sys.argv, since, now)
     if text:
         send(text)
     else:
