@@ -236,3 +236,7 @@ Rămân: Trend, Spargere, Elan (au mers pe anii lungi, au picat pe 2026 H1; nu c
 Ecranul Live (scalping 5m) închis și el, la cererea utilizatorului: 10.000 -> 8.781 în nici două zile, 81 de tranzacții; pierdea și fără taxe (9.542).
 V2.9b: lab/v29b.py, criterii în rapoarte/criterii_v29b.md. Repetiție pe 23-31 dec 2026, date deja văzute, nu se numără: 1.000 -> 1.020,50 (backtest la închidere: 1.030). Ponderile sunt identice cu backtestul.
 Finanțarea zilnică e refăcută din primă: corelație 0,999 pe 20 de monede în noiembrie, 0,97 pe toate în decembrie; BNB reparat (fără dobândă).
+
+## 2027-01-02 - V3.1: 12 idei noi (cerută explicit de utilizator, deși căutarea pe trecut era oprită)
+RESPINSĂ după regula scrisă înainte: +0,118% pe zi pe 2021-2026 fără levier (13.257 din 1.000), dar scădere mai mare decât V2.9b pe 2025-2026 (21,3% față de 16,1%) și -10,9% pe iul-dec 2026. 10 idei din 12 nu au trecut de intrare.
+Ambele versiuni depind de câteva monede: fără cele mai bune 10, V2.9b rămâne la 1.190 și V3.1 la 1.481. V2.9b de pe joacă nu s-a schimbat.

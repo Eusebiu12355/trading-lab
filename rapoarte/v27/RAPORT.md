@@ -83,3 +83,21 @@ V2.9b cu levier (informativ; fără chemări în marjă și fără impactul măr
 | 1,5 | 14.024 | 0,121 | 53% | -48% | -2,8% |
 | 2 | 28.547 | 0,153 | 64% | -58% | -5,1% |
 | 3 | 92.919 | 0,207 | 79% | -74% | -11,4% |
+
+## 9. V3.1 (criterii: rapoarte/criterii_v31.md; lab/v31.py, lab/v31_rezistenta.py): RESPINSĂ
+12 idei noi, toate în v31.json. 10 nu au intrat: volatilitate mică, contra loteriei, contra exploziei de volum, impuls fără BTC, contra asimetriei,
+finanțare în scădere, vechi contra noi, contra listărilor noi, BTC contra restului, inversare lungă.
+Au intrat H (aproape de maxim, Sharpe 1,41) și XV (impuls/volatilitate, 0,94); pragul norocului pentru 12 încercări era 0,83.
+
+| 1.000 USD | V2.9b | V3.1 |
+|---|---:|---:|
+| Sold 2021-2026 | 6.342 | 13.257 |
+| Comision și alunecare | 1.270 | 2.628 |
+| % pe zi | 0,084 | 0,118 |
+| Scădere totală / 2025-2026 | 38,9% / 16,1% | 34,5% / 21,3% |
+| Sharpe 2025-2026 | 1,14 | 1,30 |
+| iul-dec 2026 | -1,2% | -10,9% |
+
+Pică regula: scăderea pe 2025-2026 e mai mare. H singură pierde pe 2025-2026 (-0,104% pe zi). La același risc ca V2.9b: 8.928 USD, scădere 2025-2026 18%, tot peste.
+O zi întârziere: 8.117. Costuri x3: 4.416. Fără cele mai bune 10 monede: 1.481 (V2.9b: 1.190). Ferestrele vecine (XV 14/60, H 60/180) dau 10.929-17.153.
+"Numai +XV" arată mai bine (10.433; iul-dec -1,4%), dar e ales după ce s-au văzut cifrele, deci nu se acceptă.

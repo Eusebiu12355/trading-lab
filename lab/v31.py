@@ -61,7 +61,7 @@ if __name__ == "__main__":
         d = V.run(w, m.ret, m.fund, m.cost)
         a, b, y = V.stats(d, A, MID), V.stats(d, MID2, B), N.years(d)
         ok = a["sharpe"] > 0.7 and sum(y[str(k)] > 0 for k in range(2021, 2025)) >= 3
-        keep += [n] * ok
+        keep += [n] if ok else []
         rows[n] = {"2021-24": a, "2025-26": b, "ani": y, "intra": bool(ok)}
         print(f"{n:30} 21-24 {100 * a['zi']:+.3f}%/zi Sh {a['sharpe']:+.2f} DD {100 * a['dd']:3.0f}% | 25-26 {100 * b['zi']:+.3f}%/zi Sh {b['sharpe']:+.2f} |",
               " ".join(f"{100 * v:+.0f}" for v in y.values()), "| INTRĂ" if ok else "")
