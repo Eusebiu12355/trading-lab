@@ -1,6 +1,6 @@
 """Descarcă pentru V2.7 arhiva oficială Binance (perpetual USDT): 1 zi și finanțare pentru toate contractele, 1h pentru BTC/ETH.
 
-Nimic după 2026-06 (test final păstrat). Folosire: python3 lab/v27_date.py
+Nimic după 2026-06 (test final păstrat). Folosire: python3 lab/v27_date.py [preturi|finantare]
 """
 import io
 import re
@@ -36,7 +36,7 @@ def listing(prefix, tag):
     out, marker = [], ""
     while True:
         x = get(f"{B}?prefix={prefix}&delimiter=/&marker={marker}").decode()
-        out += re.findall(r"<CommonPrefixes><Prefix>(.*?)</Prefix>" if tag == "dir" else r"<Key>(.*?\.zip)</Key>", x)
+        out += re.findall(r"<CommonPrefixes><Prefix>(.*?)</Prefix>" if tag == "dir" else r"<Key>([^<]*\.zip)</Key>", x)
         if "<IsTruncated>true" not in x:
             return out
         marker = re.search(r"<NextMarker>(.*?)</NextMarker>", x).group(1)
@@ -70,7 +70,7 @@ def grab(kind, name, syms, cols, names):
         parts = [d for d in ex.map(symbol, jobs) if d is not None]
     d = pd.concat(parts, ignore_index=True)
     d["ts"] = pd.to_datetime(d["ts"], unit="ms")
-    d.drop_duplicates(["sym", "ts"]).to_feather(f)
+    d.drop_duplicates(["sym", "ts"]).to_pickle(f)
     print(name, len(parts), "simboluri", len(d), "rânduri", d.ts.min(), d.ts.max(), flush=True)
 
 
@@ -81,7 +81,9 @@ if __name__ == "__main__":
     syms = [s for s in syms if re.fullmatch(r"[A-Z0-9]+USDT", s)]
     print(len(syms), "contracte USDT", flush=True)
     k = ["ts", "open", "high", "low", "close", "qvol"]
-    grab(root + "klines/{}/1h/", "ore.feather", ["BTCUSDT", "ETHUSDT"], [0, 1, 2, 3, 4, 7], k)
-    grab(root + "klines/{}/1d/", "zile.feather", syms, [0, 1, 2, 3, 4, 7], k)
-    grab(root + "fundingRate/{}/", "finantare.feather", syms, [0, 2], ["ts", "rate"])
-    sys.exit(0)
+    part = sys.argv[1] if len(sys.argv) > 1 else "tot"      # preturi | finantare | tot
+    if part != "finantare":
+        grab(root + "klines/{}/1h/", "ore.pkl", ["BTCUSDT", "ETHUSDT"], [0, 1, 2, 3, 4, 7], k)
+        grab(root + "klines/{}/1d/", "zile.pkl", syms, [0, 1, 2, 3, 4, 7], k)
+    if part != "preturi":
+        grab(root + "fundingRate/{}/", "finantare.pkl", syms, [0, 2], ["ts", "rate"])
