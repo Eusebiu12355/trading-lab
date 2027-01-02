@@ -117,3 +117,20 @@ Robotul alege lunar din 18 familii, numai după ultimele 365 de zile. Trei famil
 
 Lecția: când alegerea se face numai din trecut, randamentul e cam jumătate din al versiunii alese de noi după ce am văzut anii.
 Fără cele mai bune 10 monede, toate pierd (734 / 285 / 418). Plafonul de 5% ajută puțin, nu rezolvă.
+
+## 11. V3.3 (criterii: rapoarte/criterii_v33.md; lab/v33.py): ACCEPTATĂ după regula scrisă, nedovedită pe viitor
+Jumătate V2.9b, jumătate trend pe 10 fonduri clasice (acțiuni, aur, argint, obligațiuni, materii prime, imobiliare).
+Partea clasică, aleasă pe 2007-2018 (Sharpe 0,76), confirmată o singură dată pe 2019-2026: +76%, Sharpe 0,79, scădere 14,9%; costuri x2: +64%.
+Doar ții SPY în aceeași perioadă: +225%, scădere 33,7%, Sharpe 0,86. Partea clasică e mai liniștită, nu mai bogată.
+
+| 1.000 USD, 2021-2026 | V2.9b | V3.3 | V3.3 cu levier 1,65 |
+|---|---:|---:|---:|
+| Sold | 6.342 | 3.211 | 6.452 |
+| % pe zi | 0,084 | 0,053 | 0,085 |
+| Scădere maximă | 38,9% | 25,5% | 38,8% |
+| Scădere 2025-2026 | 16,1% | 13,3% | 21,1% |
+| Sharpe | 1,35 | 1,45 | 1,45 |
+| iul-dec 2026 | -1,2% | -4,9% | -8,4% |
+
+Levierul e informativ și fără dobândă la bani împrumutați, deci prea optimist. Partea crypto rămâne aleasă după fapt.
+ETF-urile din SUA nu se pot cumpăra de obicei de persoane obișnuite din UE; pe bani reali ar trebui variante europene. Banii sunt calculați în lab/v33_bani.py.

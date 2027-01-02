@@ -243,3 +243,6 @@ Ambele versiuni depind de câteva monede: fără cele mai bune 10, V2.9b rămân
 
 ## 2027-01-02 - V3.2: robotul își alege singur regulile, lunar (cerută de utilizator)
 RESPINSĂ în ambele variante: 1.516 și 1.771 din 1.000 pe 2022-2026, față de 2.777 la V2.9b, cu scădere mai mare. Alegerea cinstită, numai din trecut, dă cam jumătate: cifrele V2.9b sunt probabil umflate de faptul că au fost alese după. Datele noi (presiune de cumpărare, mărimea tranzacțiilor) nu au adus un avantaj.
+
+## 2027-01-02 - V3.3: V2.9b plus piețele clasice (cerută de utilizator)
+ACCEPTATĂ după regula scrisă înainte: 3.211 din 1.000 pe 2021-2026 (+0,053% pe zi), scădere 25,5% în loc de 38,9%, Sharpe mai bun. Câștigă mai puțin decât V2.9b, dar mai liniștit. Partea clasică a trecut pe ani nevăzuți (2019-2026); partea crypto rămâne nedovedită. Iul-dec 2026: -4,9%. Nepornită.

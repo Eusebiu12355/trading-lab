@@ -86,7 +86,8 @@ def simple(r, a, b):
 
 
 def choose(px):
-    s = {n: stat(net(px, w), *OLD) for n, w in sleeves(px.loc[:OLD[1]]).items()}
+    px = px.loc[:OLD[1]]
+    s = {n: stat(net(px, w), *OLD) for n, w in sleeves(px).items()}
     for n, x in s.items():
         show(n + " 2007-18", x)
     return max(s, key=lambda n: s[n]["sharpe"]), s
