@@ -140,3 +140,18 @@ ETF-urile din SUA nu se pot cumpăra de obicei de persoane obișnuite din UE; pe
 Confirmare: cost 0,0777% în loc de 0,0946%; economie 0,017% (cerut peste 0,02%), interval 90% -0,010%..+0,039% (cerut peste zero).
 94% din ordine s-ar executa la preț fix (pe jumătatea de alegere), dar restul sunt cele care fug și mănâncă mare parte din economie. 3 și 8 ore: mai slab.
 Cu costul măsurat: V2.9b 6.854 în loc de 6.342, V3.3 3.340 în loc de 3.211. Ideal, toate maker fără ordine ratate: 8.930 și 3.818 (nerealist).
+
+## 13. V3.5, acțiuni americane cu frână (criterii: rapoarte/criterii_v35.md; lab/v35.py): RESPINSĂ
+Jumătate V2.9b, jumătate S&P 500 și Nasdaq-100, cu mărimea micșorată când piața e agitată (S1, aleasă pe 2007-2018; S2, cu media de 200, mai slabă).
+Pe ani neatinși, 1987-2005, fără dividende: +459%, Sharpe 0,71, costuri x2 +444%, dar scădere 39,9% (permis: sub 35%). Doar ții indicii: +728%, scădere 69,3%.
+
+| 1.000 USD, 2021-2026 | V2.9b | V3.3 | V3.5 |
+|---|---:|---:|---:|
+| Sold | 6.342 | 3.211 | 3.649 |
+| % pe zi | 0,084 | 0,053 | 0,059 |
+| Scădere maximă | 38,9% | 25,5% | 29,0% |
+| % pe zi 2025-2026 | 0,084 | 0,057 | 0,054 |
+| Sharpe 2025-2026 | 1,14 | 1,32 | 1,19 |
+| iul-dec 2026 | -1,2% | -4,9% | -3,1% |
+
+Pică de două ori: scăderea pe 1987-2005 și rezultatul pe 2025-2026, mai slab decât V3.3.

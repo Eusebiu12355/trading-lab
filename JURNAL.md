@@ -249,3 +249,6 @@ ACCEPTATĂ după regula scrisă înainte: 3.211 din 1.000 pe 2021-2026 (+0,053% 
 
 ## 2027-01-02 - V3.4: ordine la preț fix în loc de piață (cerută de utilizator)
 NU TRECE, la limită: economie 0,017% din rulaj (cerut 0,02%), interval care include zero. Nici măcar execuția perfectă n-ar duce V2.9b clar peste 0,1% pe zi (0,100%). Execuția nu se schimbă.
+
+## 2027-01-02 - V3.5: V2.9b plus acțiuni americane cu frână (cerută de utilizator)
+RESPINSĂ: pe anii neatinși 1987-2005 scade 39,9% (permis sub 35%), iar pe 2025-2026 e mai slabă decât V3.3. Sold 3.649 din 1.000 pe 2021-2026, față de 3.211 la V3.3. Frâna taie scăderea indicilor de la 69% la 40%, dar nu destul.
