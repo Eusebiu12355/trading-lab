@@ -1,0 +1,97 @@
+{
+ "zi": "2027-01-01",
+ "start": null,
+ "btc0": null,
+ "plan": {
+  "zi": "2027-01-01",
+  "scris": "2027-01-02T08:04:16Z",
+  "ora": "2027-01-02T09:00:00Z",
+  "w": {
+   "1000PEPEUSDT": 0.010077,
+   "BTCUSDT": 0.003359,
+   "BTWUSDT": -0.006822,
+   "DOGEUSDT": -0.005633,
+   "EDENUSDT": -0.001189,
+   "ETHUSDT": 0.060525,
+   "EVAAUSDT": -0.026977,
+   "HOMEUSDT": 0.001189,
+   "INITUSDT": 0.002274,
+   "MAGMAUSDT": 0.006822,
+   "NEARUSDT": 0.011266,
+   "POWERUSDT": -0.010077,
+   "SKYAIUSDT": -0.006822,
+   "STRKUSDT": 0.020259,
+   "XRPUSDT": -0.005633,
+   "ZECUSDT": 0.007907
+  }
+ },
+ "puncte": [],
+ "ordine": [],
+ "decizii": [
+  {
+   "zi": "2027-01-01",
+   "scris": "2027-01-02T08:04:16Z",
+   "ora": "2027-01-02T09:00:00Z",
+   "w": {
+    "1000PEPEUSDT": 0.010077,
+    "BTCUSDT": 0.003359,
+    "BTWUSDT": -0.006822,
+    "DOGEUSDT": -0.005633,
+    "EDENUSDT": -0.001189,
+    "ETHUSDT": 0.060525,
+    "EVAAUSDT": -0.026977,
+    "HOMEUSDT": 0.001189,
+    "INITUSDT": 0.002274,
+    "MAGMAUSDT": 0.006822,
+    "NEARUSDT": 0.011266,
+    "POWERUSDT": -0.010077,
+    "SKYAIUSDT": -0.006822,
+    "STRKUSDT": 0.020259,
+    "XRPUSDT": -0.005633,
+    "ZECUSDT": 0.007907
+   }
+  }
+ ],
+ "conturi": {
+  "fara": {
+   "sold": 1000.0,
+   "pret": 0.0,
+   "fin": 0.0,
+   "taxe": 0.0,
+   "poz": {},
+   "ult": {
+    "BTCUSDT": 47354.0
+   }
+  },
+  "levier": {
+   "sold": 1000.0,
+   "pret": 0.0,
+   "fin": 0.0,
+   "taxe": 0.0,
+   "poz": {},
+   "ult": {
+    "BTCUSDT": 47354.0
+   }
+  },
+  "fara_x2": {
+   "sold": 1000.0,
+   "pret": 0.0,
+   "fin": 0.0,
+   "taxe": 0.0,
+   "poz": {},
+   "ult": {
+    "BTCUSDT": 47354.0
+   }
+  },
+  "levier_x2": {
+   "sold": 1000.0,
+   "pret": 0.0,
+   "fin": 0.0,
+   "taxe": 0.0,
+   "poz": {},
+   "ult": {
+    "BTCUSDT": 47354.0
+   }
+  }
+ }
+}
