@@ -222,3 +222,5 @@ Test pe trecut, regula neschimbată (lab/test_demo15.py), BTC și ETH în USDT (
 Detalii: rapoarte/v27/RAPORT.md, criterii scrise înainte: rapoarte/criterii_v27.md. V2.6 se reface (2.054 USD), dar trăiește din execuția maker; la piață pierde (603).
 V2.7 (4 familii, 787 de perpetuale): NU TRECE, +13,7% pe test, Sharpe 0,82. V2.8 (puternice contra slabe): candidat, +0,073% pe zi 2021-2026H1, ales după test, neconfirmat.
 Ținta 0,1% pe zi neatinsă, 1% pe zi nerealistă. Confirmarea V2.8 pe iul-dec 2026 așteaptă acordul utilizatorului.
+
+Confirmare V2.8 pe iul-dec 2026 (acord utilizator, o singură rulare): RESPINS. -13,7%, scădere 18,5%, toate cele 6 luni pe minus. Costurile au fost doar 2,7%: a greșit direcția, nu taxele. Perioada păstrată e consumată pentru perpetuale; testul final EUR rămâne nerulat, dar piața din iul-dec 2026 e acum parțial cunoscută.

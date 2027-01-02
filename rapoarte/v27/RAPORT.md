@@ -23,7 +23,7 @@ au rămas 4: trend BTC/ETH, puternice contra slabe (X), finanțare (F), finanța
 Test iul 2025 - iun 2026, o singură rulare: +13,7%, +0,035% pe zi, scădere 14,5%, Sharpe 0,82 (BTC: -45%). Costuri x2: +8,7%.
 **NU TRECE** (Sharpe cerut peste 1). Ținta de 0,1% neatinsă. Regulile rapide, pe 1 oră, au picat toate.
 
-## 3. V2.8 (candidat, neconfirmat; lab/v28.py)
+## 3. V2.8 (RESPINS la confirmare, vezi punctul 6; lab/v28.py)
 Doar familia X, media ferestrelor 7/14/30 zile, primele 20 de monede, 5 cumpărate și 5 vândute, mărime după volatilitate 20%
 pe an, fără levier. Aleasă DUPĂ ce s-a văzut testul V2.7, deci cifrele sunt optimiste.
 
@@ -52,3 +52,11 @@ Cel mai bun Sharpe de aici e 1,15-1,34. Levierul nu schimbă Sharpe-ul, deci nu 
 ## 5. Confirmarea V2.8 (stabilită acum, înainte de a vedea datele)
 iul - dec 2026, nedescărcat. O singură rulare a lab/v28.py, neschimbat. Trece dacă: profit net > 0, scădere < 15%, profit și cu
 costuri x2. Apoi cel puțin 3 luni pe bani de joacă. Fără bani reali.
+
+## 6. Rezultatul confirmării (2027-01-02, o singură rulare): V2.8 RESPINS
+iul - dec 2026: 1.000 -> 862,70 USD (-13,7%), -0,080% pe zi, scădere 18,5%, Sharpe -1,02. Costuri x2: -16,2%. BTC în aceeași perioadă: -15,8%.
+Preț -121,85, finanțare +12,00, costuri -27,45. Toate cele 6 luni pe minus; decembrie -8,0%.
+Pică toate cele 3 criterii. Verificare: aceeași rulare dă 4.287 USD pentru 2021 - iun 2026, deci motorul e același.
+Date: la primele 20 de monede nu lipsește finanțarea în nicio zi.
+Observație, nu scuză: în primele 20 au intrat și contracte pe acțiuni (KORU, SOXS, SNDK). Regula înghețată nu le excludea.
+Orice variantă nouă se poate dovedi de acum numai pe date viitoare; perioada păstrată e consumată.
